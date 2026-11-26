@@ -90,10 +90,21 @@
             animation: gentleFloat 4.5s ease-in-out 1.2s infinite;
         }
 
+        /* 密碼錯誤搖晃動畫 */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.35s ease-in-out;
+        }
+
         /* 支援減少動態效果設定 */
         @media (prefers-reduced-motion: reduce) {
             .animate-float,
             .animate-float-delay,
+            .animate-shake,
             .storybook-card,
             .storybook-btn {
                 animation: none !important;
@@ -105,7 +116,49 @@
 </head>
 <body class="antialiased pb-24 selection:bg-[#F6D27A] selection:text-[#3E3A39]">
 
-    <!-- 複製/儲存成功提示氣泡 (取代 alert) -->
+    <!-- ==================== 🔒 專屬 PIN 碼密碼保護鎖畫面 ==================== -->
+    <div id="lock-screen" class="fixed inset-0 z-[100] bg-[#FFFCF6] flex items-center justify-center p-4" style="background-image: radial-gradient(#3e3a3912 1.5px, transparent 1.5px); background-size: 20px 20px;">
+        <div id="lock-card" class="storybook-card max-w-sm w-full p-6 sm:p-8 text-center bg-white">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-[#F6D27A] border-[3px] border-[#3E3A39] flex items-center justify-center text-3xl shadow-[3px_3px_0px_#3E3A39]">
+                🔐
+            </div>
+            <span class="inline-block px-3 py-0.5 rounded-full bg-[#A8D3E6] border-2 border-[#3E3A39] text-xs font-bold mb-2">
+                私人旅遊手冊保護中
+            </span>
+            <h2 class="text-xl sm:text-2xl font-bold mb-1">2026 歐洲冬季之旅</h2>
+            <p class="text-xs text-[#3E3A39]/75 mb-5">請輸入 4 位數通行密碼以檢視行程與機票憑證</p>
+
+            <!-- 密碼圓點指示器 -->
+            <div class="flex justify-center gap-3 mb-5" id="pin-dots">
+                <span class="w-4 h-4 rounded-full border-2 border-[#3E3A39] bg-[#FFFCF6] transition-colors"></span>
+                <span class="w-4 h-4 rounded-full border-2 border-[#3E3A39] bg-[#FFFCF6] transition-colors"></span>
+                <span class="w-4 h-4 rounded-full border-2 border-[#3E3A39] bg-[#FFFCF6] transition-colors"></span>
+                <span class="w-4 h-4 rounded-full border-2 border-[#3E3A39] bg-[#FFFCF6] transition-colors"></span>
+            </div>
+
+            <p id="lock-error" class="text-xs font-bold text-rose-600 h-4 mb-2 opacity-0 transition-opacity">密碼不正確，請再試一次！</p>
+
+            <!-- 手繪風數字鍵盤 -->
+            <div class="grid grid-cols-3 gap-2.5 max-w-[240px] mx-auto mb-4">
+                <button type="button" onclick="pressPin('1')" class="storybook-btn bg-[#FFFCF6] hover:bg-[#F6D27A] py-3 text-lg font-bold">1</button>
+                <button type="button" onclick="pressPin('2')" class="storybook-btn bg-[#FFFCF6] hover:bg-[#F6D27A] py-3 text-lg font-bold">2</button>
+                <button type="button" onclick="pressPin('3')" class="storybook-btn bg-[#FFFCF6] hover:bg-[#F6D27A] py-3 text-lg font-bold">3</button>
+                <button type="button" onclick="pressPin('4')" class="storybook-btn bg-[#FFFCF6] hover:bg-[#F6D27A] py-3 text-lg font-bold">4</button>
+                <button type="button" onclick="pressPin('5')" class="storybook-btn bg-[#FFFCF6] hover:bg-[#F6D27A] py-3 text-lg font-bold">5</button>
+                <button type="button" onclick="pressPin('6')" class="storybook-btn bg-[#FFFCF6] hover:bg-[#F6D27A] py-3 text-lg font-bold">6</button>
+                <button type="button" onclick="pressPin('7')" class="storybook-btn bg-[#FFFCF6] hover:bg-[#F6D27A] py-3 text-lg font-bold">7</button>
+                <button type="button" onclick="pressPin('8')" class="storybook-btn bg-[#FFFCF6] hover:bg-[#F6D27A] py-3 text-lg font-bold">8</button>
+                <button type="button" onclick="pressPin('9')" class="storybook-btn bg-[#FFFCF6] hover:bg-[#F6D27A] py-3 text-lg font-bold">9</button>
+                <button type="button" onclick="clearPin()" class="storybook-btn bg-[#F2A497] py-3 text-xs font-bold">清除</button>
+                <button type="button" onclick="pressPin('0')" class="storybook-btn bg-[#FFFCF6] hover:bg-[#F6D27A] py-3 text-lg font-bold">0</button>
+                <button type="button" onclick="backspacePin()" class="storybook-btn bg-[#A8D3E6] py-3 text-sm font-bold"><i class="fa-solid fa-delete-left"></i></button>
+            </div>
+
+            <p class="text-[11px] text-[#3E3A39]/55">💡 預設密碼提示：出發月日 (1128)</p>
+        </div>
+    </div>
+
+    <!-- 複製/儲存成功提示氣泡 -->
     <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#3E3A39] text-[#FFFCF6] border-2 border-[#FFFCF6] px-5 py-3 rounded-2xl shadow-xl z-50 flex items-center gap-2.5 text-sm font-bold opacity-0 pointer-events-none transition-opacity duration-300">
         <span class="w-5 h-5 rounded-full bg-[#B9DAA5] text-[#3E3A39] flex items-center justify-center text-xs">
             <i class="fa-solid fa-check"></i>
@@ -138,9 +191,15 @@
                         <p class="text-[11px] text-[#3E3A39]/70 mt-0.5">倫敦 · 巴黎 · 布拉格｜Yunchih Huang</p>
                     </div>
                 </div>
-                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#A8D3E6] border-2 border-[#3E3A39]">
-                    11/28 – 12/06+
-                </span>
+                <div class="flex items-center gap-1.5">
+                    <span class="hidden sm:inline-block text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#A8D3E6] border-2 border-[#3E3A39]">
+                        11/28 – 12/06+
+                    </span>
+                    <button onclick="lockWebsite()" title="立即上鎖" class="storybook-btn bg-[#F2A497] px-2.5 py-1 text-xs font-bold flex items-center gap-1">
+                        <i class="fa-solid fa-lock"></i>
+                        <span class="hidden sm:inline">上鎖</span>
+                    </button>
+                </div>
             </div>
 
             <!-- 6大功能分頁橫向導覽 -->
@@ -215,56 +274,39 @@
                 <!-- 右側：原創手繪 SVG 三國地標 + 飛機 + 歐洲之星插圖 -->
                 <div class="w-full md:w-2/5 flex justify-center items-center">
                     <svg viewBox="0 0 320 220" class="w-full max-w-[300px] h-auto" role="img" aria-label="倫敦大笨鐘、巴黎艾菲爾鐵塔、布拉格天文鐘與飛機插圖">
-                        <!-- 柔和雲朵 -->
                         <g class="animate-float" fill="#FFFFFF" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round">
                             <path d="M42 52c-6 0-11-4-11-10 0-5 4-9 9-10 2-7 8-12 16-12 9 0 16 7 16 15 5 1 8 5 8 10 0 5-4 7-10 7H42z"/>
                             <path d="M235 42c-5 0-9-3-9-8 0-4 3-8 8-8 2-6 7-10 13-10 7 0 13 6 13 13 4 1 7 4 7 8 0 4-4 5-8 5h-24z"/>
                         </g>
-
-                        <!-- 手繪小飛機 -->
                         <g class="animate-float-delay" transform="translate(135, 18)">
                             <path d="M10 18 L48 10 L56 15 L25 24 L30 33 L23 35 L15 26 L4 29 L1 24 L10 21 Z" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/>
                             <path d="M26 15 L18 5 L24 4 L34 13" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/>
                             <path d="M-18 27 Q-6 25 0 26" stroke="#3E3A39" stroke-width="2" stroke-dasharray="3 3" fill="none"/>
                         </g>
-
-                        <!-- 1. 倫敦大笨鐘 (左側 - 皇家藍) -->
                         <g transform="translate(26, 66)">
                             <rect x="12" y="34" width="32" height="86" rx="3" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5"/>
-                            <!-- 鐘樓塔頂 -->
                             <polygon points="10,34 28,6 46,34" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/>
                             <line x1="28" y1="0" x2="28" y2="7" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round"/>
-                            <!-- 鐘面 -->
                             <circle cx="28" cy="52" r="10" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5"/>
                             <polyline points="28,46 28,52 33,52" fill="none" stroke="#3E3A39" stroke-width="2" stroke-linecap="round"/>
-                            <!-- 塔身線條 -->
                             <line x1="18" y1="70" x2="18" y2="112" stroke="#3E3A39" stroke-width="2"/>
                             <line x1="28" y1="70" x2="28" y2="112" stroke="#3E3A39" stroke-width="2"/>
                             <line x1="38" y1="70" x2="38" y2="112" stroke="#3E3A39" stroke-width="2"/>
                         </g>
-
-                        <!-- 2. 巴黎艾菲爾鐵塔 (中間 - 珊瑚玫瑰粉) -->
                         <g transform="translate(115, 52)">
                             <path d="M45 8 L45 18 M39 18 L51 18 L54 52 L64 92 L78 134 L62 134 C58 114 32 114 28 134 L12 134 L26 92 L36 52 L39 18 Z" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/>
-                            <!-- 兩層觀景台 -->
                             <rect x="31" y="52" width="28" height="6" rx="2" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.2"/>
                             <rect x="21" y="90" width="48" height="7" rx="2" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.2"/>
-                            <!-- 交叉桁架 -->
                             <path d="M36 60 L54 88 M54 60 L36 88" stroke="#3E3A39" stroke-width="2"/>
                         </g>
-
-                        <!-- 3. 布拉格天文鐘塔 (右側 - 山吹暖黃) -->
                         <g transform="translate(226, 68)">
                             <rect x="12" y="34" width="38" height="84" rx="3" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.5"/>
                             <polygon points="8,34 31,8 54,34" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/>
-                            <!-- 上下雙圓天文鐘 -->
                             <circle cx="31" cy="54" r="10" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.3"/>
                             <circle cx="31" cy="54" r="4" fill="#FFFCF6" stroke="#3E3A39" stroke-width="1.8"/>
                             <circle cx="31" cy="82" r="9" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.3"/>
                             <path d="M25 82 H37 M31 76 V88" stroke="#3E3A39" stroke-width="1.8"/>
                         </g>
-
-                        <!-- 底部歐洲之星列車 & 地面 -->
                         <g transform="translate(16, 174)">
                             <rect x="35" y="0" width="218" height="16" rx="8" fill="#B9DAA5" stroke="#3E3A39" stroke-width="2.5"/>
                             <path d="M43 8 H245" stroke="#3E3A39" stroke-width="2" stroke-dasharray="10 6"/>
@@ -277,7 +319,6 @@
 
         <!-- ==================== 1. 每日行程區塊 ==================== -->
         <section id="tab-itinerary" class="tab-content space-y-4">
-            <!-- 國家篩選器 -->
             <div class="storybook-card p-3.5 flex flex-wrap items-center justify-between gap-2.5 bg-[#FFFCF6]">
                 <div class="flex flex-wrap gap-2" id="country-filters">
                     <button onclick="filterDays('all', this)" class="filter-btn storybook-btn bg-[#F6D27A] px-3 py-1.5 text-xs font-bold">全部 (9天)</button>
@@ -290,14 +331,11 @@
                 </span>
             </div>
 
-            <!-- 行程時間軸卡片列表 (JS 動態生成) -->
             <div id="itinerary-list" class="space-y-5"></div>
         </section>
 
         <!-- ==================== 2. 機票與車票憑證 ==================== -->
         <section id="tab-tickets" class="tab-content hidden space-y-5">
-            
-            <!-- 英國簽證 UK-ETA 提醒卡片 -->
             <div class="storybook-card bg-[#F6D27A]/40 p-4 sm:p-5">
                 <div class="flex items-start gap-3.5">
                     <div class="w-11 h-11 rounded-2xl bg-[#F6D27A] border-2 border-[#3E3A39] flex items-center justify-center shrink-0 text-xl shadow-[2px_2px_0px_#3E3A39]">
@@ -457,8 +495,6 @@
 
         <!-- ==================== 3. 住宿資訊區塊 ==================== -->
         <section id="tab-hotels" class="tab-content hidden space-y-5">
-            
-            <!-- 住宿 1: 倫敦 -->
             <div class="storybook-card p-5 storybook-card-hover">
                 <div class="flex flex-wrap justify-between items-start gap-3 mb-3">
                     <div>
@@ -487,7 +523,6 @@
                 </ul>
             </div>
 
-            <!-- 住宿 2: 巴黎 -->
             <div class="storybook-card p-5 storybook-card-hover">
                 <div class="flex flex-wrap justify-between items-start gap-3 mb-3">
                     <div>
@@ -508,7 +543,6 @@
                 </p>
             </div>
 
-            <!-- 住宿 3: 布拉格 -->
             <div class="storybook-card p-5 storybook-card-hover">
                 <div class="flex flex-wrap justify-between items-start gap-3 mb-2">
                     <div>
@@ -528,8 +562,6 @@
 
         <!-- ==================== 4. 地鐵攻略與預估交通費用 ==================== -->
         <section id="tab-guides" class="tab-content hidden space-y-5">
-            
-            <!-- 倫敦交通攻略 -->
             <div class="storybook-card p-5">
                 <div class="flex items-center gap-2.5 mb-4">
                     <span class="px-3 py-1 rounded-xl bg-[#A8D3E6] border-2 border-[#3E3A39] font-bold text-sm">🇬🇧 倫敦交通</span>
@@ -553,7 +585,6 @@
                 </div>
             </div>
 
-            <!-- 巴黎交通攻略 -->
             <div class="storybook-card p-5">
                 <div class="flex items-center gap-2.5 mb-4">
                     <span class="px-3 py-1 rounded-xl bg-[#F2A497] border-2 border-[#3E3A39] font-bold text-sm">🇫🇷 巴黎交通</span>
@@ -584,7 +615,6 @@
                 </div>
             </div>
 
-            <!-- 實用資訊與預估交通費總表 -->
             <div class="storybook-card p-5">
                 <h3 class="text-base sm:text-lg font-bold mb-3">🧾 歐洲三國實用貼士 & 預估交通費用</h3>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs sm:text-sm">
@@ -628,7 +658,6 @@
                     </div>
                 </div>
 
-                <!-- 新增自訂清單項目 -->
                 <form onsubmit="addCustomTask(event)" class="flex gap-2 mb-5">
                     <input type="text" id="new-task-input" placeholder="新增自訂待辦或行李項目..." class="flex-1 bg-[#FFFCF6] border-2 border-[#3E3A39] rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium focus:outline-none focus:bg-white">
                     <button type="submit" class="storybook-btn bg-[#F6D27A] px-4 py-2 text-xs sm:text-sm font-bold shrink-0">
@@ -636,11 +665,9 @@
                     </button>
                 </form>
 
-                <!-- 清單分類列表 (JS 動態渲染) -->
                 <div id="checklist-container" class="space-y-5"></div>
             </div>
 
-            <!-- 隨身旅遊筆記本 (自動保存) -->
             <div class="storybook-card p-5 bg-[#FFFDF8]">
                 <div class="flex items-center justify-between mb-2">
                     <h3 class="text-base sm:text-lg font-bold flex items-center gap-2">
@@ -693,9 +720,97 @@
     </footer>
 
     <script>
+        // ==================== 🔒 0. 簡易 PIN 碼密碼保護鎖設定 ====================
+        // 您可以在這裡將 '1128' 改成任何您喜歡的 4 位數密碼
+        const SITE_PIN = '1128';
+        const UNLOCK_STORAGE_KEY = 'europe_trip_2026_unlocked_v1';
+        let currentPinInput = '';
+
+        function initLockScreen() {
+            try {
+                if (localStorage.getItem(UNLOCK_STORAGE_KEY) === 'true') {
+                    document.getElementById('lock-screen').classList.add('hidden');
+                }
+            } catch (e) {}
+        }
+
+        function updatePinDots() {
+            const dots = document.querySelectorAll('#pin-dots span');
+            dots.forEach((dot, idx) => {
+                if (idx < currentPinInput.length) {
+                    dot.style.backgroundColor = '#3E3A39';
+                } else {
+                    dot.style.backgroundColor = '#FFFCF6';
+                }
+            });
+        }
+
+        function pressPin(digit) {
+            if (currentPinInput.length >= 4) return;
+            currentPinInput += digit;
+            updatePinDots();
+            document.getElementById('lock-error').classList.add('opacity-0');
+
+            if (currentPinInput.length === 4) {
+                setTimeout(verifyPin, 120);
+            }
+        }
+
+        function backspacePin() {
+            currentPinInput = currentPinInput.slice(0, -1);
+            updatePinDots();
+            document.getElementById('lock-error').classList.add('opacity-0');
+        }
+
+        function clearPin() {
+            currentPinInput = '';
+            updatePinDots();
+            document.getElementById('lock-error').classList.add('opacity-0');
+        }
+
+        function verifyPin() {
+            if (currentPinInput === SITE_PIN) {
+                try {
+                    localStorage.setItem(UNLOCK_STORAGE_KEY, 'true');
+                } catch (e) {}
+                document.getElementById('lock-screen').classList.add('hidden');
+                showToast('解鎖成功，歡迎回來！');
+            } else {
+                const card = document.getElementById('lock-card');
+                const err = document.getElementById('lock-error');
+                err.classList.remove('opacity-0');
+                card.classList.remove('animate-shake');
+                void card.offsetWidth; // 觸發重繪
+                card.classList.add('animate-shake');
+                currentPinInput = '';
+                updatePinDots();
+            }
+        }
+
+        function lockWebsite() {
+            try {
+                localStorage.removeItem(UNLOCK_STORAGE_KEY);
+            } catch (e) {}
+            currentPinInput = '';
+            updatePinDots();
+            document.getElementById('lock-screen').classList.remove('hidden');
+        }
+
+        // 支援電腦實體鍵盤直接輸入數字解鎖
+        window.addEventListener('keydown', (e) => {
+            const lockScreen = document.getElementById('lock-screen');
+            if (lockScreen.classList.contains('hidden')) return;
+            if (e.key >= '0' && e.key <= '9') {
+                pressPin(e.key);
+            } else if (e.key === 'Backspace') {
+                backspacePin();
+            } else if (e.key === 'Escape') {
+                clearPin();
+            }
+        });
+
         // ==================== 1. 出發倒數計時器 ====================
         function updateCountdown() {
-            // 2026/11/28 10:45 台灣時間 (UTC+8)
             const targetDate = new Date("2026-11-28T10:45:00+08:00").getTime();
             const now = new Date().getTime();
             const diff = targetDate - now;
@@ -722,7 +837,7 @@
         setInterval(updateCountdown, 1000);
         updateCountdown();
 
-        // ==================== 2. 每日行程資料庫 (含雙時區、實景圖、附近地鐵 Google Maps) ====================
+        // ==================== 2. 每日行程資料庫 ====================
         const itineraryData = [
             {
                 day: "Day 1",
@@ -1206,7 +1321,6 @@
             const doneCount = list.filter(i => i.checked).length;
             document.getElementById('checklist-progress').textContent = `已完成 ${doneCount} / ${list.length}`;
 
-            // 依分類分組
             const categories = [...new Set(list.map(i => i.cat))];
             categories.forEach(cat => {
                 const items = list.filter(i => i.cat === cat);
@@ -1344,7 +1458,7 @@
             document.getElementById('phrase-modal').classList.add('hidden');
         }
 
-        // ==================== 5. 通用互動功能 (分頁、篩選、複製、圖片燈箱) ====================
+        // ==================== 5. 通用互動功能 ====================
         function switchTab(tabName) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
             document.getElementById(`tab-${tabName}`).classList.remove('hidden');
@@ -1400,6 +1514,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            initLockScreen();
             renderItinerary('all');
             renderChecklist();
             loadNotes();
