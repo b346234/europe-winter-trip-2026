@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Europe Winter Solo Trip | 倫敦 · 巴黎 · 布拉格</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans TC & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+        .editorial-card {
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 20px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .editorial-card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+        }
+        .nav-pill {
+            border-radius: 9999px;
+            transition: all 0.15s ease;
+            border: 1px solid #E2E8F0;
+            background-color: #FFFFFF;
+            color: #475569;
+        }
+        .nav-pill:hover {
+            background-color: #F1F5F9;
+            color: #0F172A;
+        }
+        .tab-active {
+            background-color: #0F172A !important;
+            color: #FFFFFF !important;
+            border-color: #0F172A !important;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25%, 75% { transform: translateX(-6px); }
+            50% { transform: translateX(6px); }
+        }
+        .animate-shake { animation: shake 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="antialiased pb-20 selection:bg-slate-900 selection:text-white">
+
+    <!-- ==================== 密碼保護鎖畫面 (預設隱藏，點擊右上角「上鎖」開啟，密碼 1128) ==================== -->
+    <div id="lock-screen" class="fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-md hidden flex items-center justify-center p-4">
+        <div id="lock-card" class="bg-white border border-slate-200 rounded-3xl max-w-sm w-full p-7 text-center shadow-2xl">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-slate-900 text-white flex items-center justify-center text-xl">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold mb-2">
+                私人旅遊手冊保護中
+            </span>
+            <h2 class="text-xl font-bold text-slate-900 mb-1">2026 歐洲冬季獨旅手冊</h2>
+            <p class="text-xs text-slate-500 mb-5">請輸入 4 位數通行密碼（預設 1128）</p>
+
+            <div class="flex justify-center gap-3 mb-4" id="pin-dots">
+                <span class="w-3.5 h-3.5 rounded-full border border-slate-400 bg-white transition-colors"></span>
+                <span class="w-3.5 h-3.5 rounded-full border border-slate-400 bg-white transition-colors"></span>
+                <span class="w-3.5 h-3.5 rounded-full border border-slate-400 bg-white transition-colors"></span>
+                <span class="w-3.5 h-3.5 rounded-full border border-slate-400 bg-white transition-colors"></span>
+            </div>
+
+            <p id="lock-error" class="text-xs font-semibold text-rose-600 h-4 mb-2 opacity-0 transition-opacity">密碼不正確，請重新輸入</p>
+
+            <div class="grid grid-cols-3 gap-2.5 max-w-[230px] mx-auto mb-4">
+                <button type="button" data-pin="1" class="pin-key rounded-2xl border border-slate-200 bg-slate-50 hover:bg-slate-900 hover:text-white py-3 text-lg font-bold transition">1</button>
+                <button type="button" data-pin="2" class="pin-key rounded-2xl border border-slate-200 bg-slate-50 hover:bg-slate-900 hover:text-white py-3 text-lg font-bold transition">2</button>
+                <button type="button" data-pin="3" class="pin-key rounded-2xl border border-slate-200 bg-slate-50 hover:bg-slate-900 hover:text-white py-3 text-lg font-bold transition">3</button>
+                <button type="button" data-pin="4" class="pin-key rounded-2xl border border-slate-200 bg-slate-50 hover:bg-slate-900 hover:text-white py-3 text-lg font-bold transition">4</button>
+                <button type="button" data-pin="5" class="pin-key rounded-2xl border border-slate-200 bg-slate-50 hover:bg-slate-900 hover:text-white py-3 text-lg font-bold transition">5</button>
+                <button type="button" data-pin="6" class="pin-key rounded-2xl border border-slate-200 bg-slate-50 hover:bg-slate-900 hover:text-white py-3 text-lg font-bold transition">6</button>
+                <button type="button" data-pin="7" class="pin-key rounded-2xl border border-slate-200 bg-slate-50 hover:bg-slate-900 hover:text-white py-3 text-lg font-bold transition">7</button>
+                <button type="button" data-pin="8" class="pin-key rounded-2xl border border-slate-200 bg-slate-50 hover:bg-slate-900 hover:text-white py-3 text-lg font-bold transition">8</button>
+                <button type="button" data-pin="9" class="pin-key rounded-2xl border border-slate-200 bg-slate-50 hover:bg-slate-900 hover:text-white py-3 text-lg font-bold transition">9</button>
+                <button type="button" id="pin-clear-btn" class="rounded-2xl border border-rose-200 bg-rose-50 text-rose-700 py-3 text-xs font-bold">清除</button>
+                <button type="button" data-pin="0" class="pin-key rounded-2xl border border-slate-200 bg-slate-50 hover:bg-slate-900 hover:text-white py-3 text-lg font-bold transition">0</button>
+                <button type="button" id="pin-back-btn" class="rounded-2xl border border-slate-200 bg-slate-100 text-slate-700 py-3 text-sm font-bold"><i class="fa-solid fa-delete-left"></i></button>
+            </div>
+            <p class="text-[11px] text-slate-400">密碼提示：出發月日 1128</p>
+        </div>
+    </div>
+
+    <!-- 提示氣泡 -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-5 py-3 rounded-full shadow-xl z-50 flex items-center gap-2 text-xs sm:text-sm font-semibold opacity-0 pointer-events-none transition-opacity duration-300">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-msg">已更新</span>
+    </div>
+
+    <!-- 景點照片放大與自訂 Google 圖片換圖燈箱 -->
+    <div id="img-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="relative max-w-xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200" id="img-modal-box">
+            <button type="button" id="close-img-modal" aria-label="關閉視窗" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 text-slate-800 border border-slate-200 flex items-center justify-center shadow hover:bg-slate-100 z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="bg-slate-900 relative min-h-[240px] flex items-center justify-center">
+                <img id="modal-img" src="" alt="" referrerpolicy="no-referrer" class="w-full max-h-[55vh] object-cover hidden">
+                <div id="modal-fallback" class="p-8 text-center text-white">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-white/10 text-sky-300 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                    <p id="modal-fallback-title" class="font-bold text-base mb-1"></p>
+                    <p class="text-xs text-slate-300">目前網路環境限制外部連線，可點擊下方按鈕開啟 Google 實景搜尋或貼上圖片位址。</p>
+                </div>
+            </div>
+            <div class="p-4 sm:p-5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 id="modal-caption" class="font-bold text-slate-900 text-base"></h4>
+                    <a id="modal-google-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold inline-flex items-center gap-1.5">
+                        <i class="fa-brands fa-google"></i> 開啟 Google 圖片搜尋
+                    </a>
+                </div>
+                <div class="pt-2 border-t border-slate-100 flex gap-2">
+                    <input type="url" id="custom-photo-url" placeholder="貼上任意圖片網址 (https://...) 可永久替換此照片" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-slate-900">
+                    <button type="button" id="save-photo-btn" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold shrink-0 hover:bg-slate-800">
+                        套用照片
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全螢幕三語溝通字卡 Modal -->
+    <div id="phrase-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="max-w-lg w-full bg-white rounded-3xl p-6 sm:p-8 text-center shadow-2xl border border-slate-200" id="phrase-modal-box">
+            <span id="pm-badge" class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold mb-3"></span>
+            <p id="pm-zh" class="text-sm font-medium text-slate-500 mb-2"></p>
+            <div id="pm-foreign" class="text-2xl sm:text-3xl font-bold leading-snug my-4 text-slate-900 break-words"></div>
+            <p id="pm-pronounce" class="text-xs font-medium text-slate-600 bg-slate-50 border border-slate-200 rounded-xl py-2 px-3 inline-block mb-6"></p>
+            <div>
+                <button type="button" id="close-phrase-modal" class="px-6 py-2.5 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800">
+                    關閉字卡
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 頂端導覽列 ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center text-sm font-bold">
+                        <i class="fa-solid fa-compass"></i>
+                    </span>
+                    <div>
+                        <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 leading-none">2026 Europe Winter Solo Trip</h1>
+                        <p class="text-[11px] text-slate-500 mt-1">倫敦 · 巴黎 · 布拉格 ｜ 旅客：Yunchih Huang</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="hidden sm:inline-block text-[11px] font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700">
+                        2026/11/28 – 12/06+
+                    </span>
+                    <button type="button" id="lock-trigger-btn" class="px-3 py-1.5 rounded-full border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold flex items-center gap-1.5">
+                        <i class="fa-solid fa-lock text-[11px]"></i>
+                        <span>上鎖</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 8 大功能分頁導覽 -->
+            <nav class="flex overflow-x-auto no-scrollbar gap-1.5 pb-0.5" aria-label="主功能分頁">
+                <button type="button" data-tab="itinerary" class="tab-btn tab-active nav-pill px-3.5 py-1.5 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shrink-0">
+                    <i class="fa-regular fa-calendar"></i> 每日行程
+                </button>
+                <button type="button" data-tab="tickets" class="tab-btn nav-pill px-3.5 py-1.5 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shrink-0">
+                    <i class="fa-solid fa-ticket"></i> 機票車票
+                </button>
+                <button type="button" data-tab="hotels" class="tab-btn nav-pill px-3.5 py-1.5 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shrink-0">
+                    <i class="fa-solid fa-hotel"></i> 住宿導航
+                </button>
+                <button type="button" data-tab="guides" class="tab-btn nav-pill px-3.5 py-1.5 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shrink-0">
+                    <i class="fa-solid fa-train-subway"></i> 地鐵攻略
+                </button>
+                <button type="button" data-tab="food" class="tab-btn nav-pill px-3.5 py-1.5 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shrink-0">
+                    <i class="fa-solid fa-utensils"></i> 必吃美食
+                </button>
+                <button type="button" data-tab="budget" class="tab-btn nav-pill px-3.5 py-1.5 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shrink-0">
+                    <i class="fa-solid fa-coins"></i> 匯率記帳
+                </button>
+                <button type="button" data-tab="checklist" class="tab-btn nav-pill px-3.5 py-1.5 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shrink-0">
+                    <i class="fa-solid fa-list-check"></i> 行前清單
+                </button>
+                <button type="button" data-tab="phrasebook" class="tab-btn nav-pill px-3.5 py-1.5 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shrink-0">
+                    <i class="fa-regular fa-comments"></i> 三語字卡
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== 主內容區域 ==================== -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 mt-6 space-y-6">
+
+        <!-- 頂部旅程概覽 & 出發倒數計時器 -->
+        <section class="editorial-card bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white p-5 sm:p-7 border-none shadow-lg">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-slate-200 text-xs font-medium mb-3">
+                        <span>🇬🇧 倫敦</span>
+                        <span>•</span>
+                        <span>🇫🇷 巴黎</span>
+                        <span>•</span>
+                        <span>🇨🇿 布拉格</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-1.5">2026 歐洲冬季獨旅手冊</h2>
+                    <p class="text-xs sm:text-sm text-slate-300">
+                        旅客：Yunchih Huang（1位成人）｜ 2026/11/28 10:45 桃園機場 T1 出發
+                    </p>
+                </div>
+
+                <!-- 倒數計時器 -->
+                <div class="w-full md:w-auto bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-3.5 sm:p-4">
+                    <div class="text-[11px] font-medium text-slate-300 mb-2 flex items-center gap-1.5">
+                        <i class="fa-regular fa-clock"></i>
+                        <span id="countdown-label">距離 2026/11/28 10:45 桃園起飛還有</span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-2 text-center min-w-[230px]">
+                        <div class="bg-white/15 rounded-xl py-2 px-2.5">
+                            <div id="cd-days" class="text-xl sm:text-2xl font-bold leading-none">--</div>
+                            <div class="text-[10px] text-slate-300 mt-1">天</div>
+                        </div>
+                        <div class="bg-white/15 rounded-xl py-2 px-2.5">
+                            <div id="cd-hours" class="text-xl sm:text-2xl font-bold leading-none">--</div>
+                            <div class="text-[10px] text-slate-300 mt-1">時</div>
+                        </div>
+                        <div class="bg-white/15 rounded-xl py-2 px-2.5">
+                            <div id="cd-mins" class="text-xl sm:text-2xl font-bold leading-none">--</div>
+                            <div class="text-[10px] text-slate-300 mt-1">分</div>
+                        </div>
+                        <div class="bg-white/15 rounded-xl py-2 px-2.5">
+                            <div id="cd-secs" class="text-xl sm:text-2xl font-bold leading-none">--</div>
+                            <div class="text-[10px] text-slate-300 mt-1">秒</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 1. 每日行程區塊 ==================== -->
+        <section id="tab-itinerary" class="tab-content space-y-4">
+            <div class="editorial-card p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex flex-wrap gap-1.5" id="country-filters">
+                    <button type="button" data-country="all" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white">全部 (9天)</button>
+                    <button type="button" data-country="UK" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">🇬🇧 倫敦 (11/28-12/1)</button>
+                    <button type="button" data-country="FR" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">🇫🇷 巴黎 (12/1-12/6)</button>
+                    <button type="button" data-country="CZ" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">🇨🇿 布拉格 (12/6~)</button>
+                </div>
+                <span id="checkin-summary" class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    已打卡 0 站
+                </span>
+            </div>
+
+            <div id="itinerary-list" class="space-y-5"></div>
+        </section>
+
+        <!-- ==================== 2. 機票與車票憑證 ==================== -->
+        <section id="tab-tickets" class="tab-content hidden space-y-5">
+            <div class="editorial-card bg-amber-50/70 border-amber-200 p-4 sm:p-5">
+                <div class="flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 text-base">
+                        <i class="fa-solid fa-passport"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 class="font-bold text-slate-900 text-base">英國電子旅行憑證 (UK-ETA)</h3>
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">已核准 · 綁定護照</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
+                            到期日：<strong>2028/11/06</strong> ｜ 費用：<strong>£20 (約 NT$865)</strong><br>
+                            無需列印紙本，但過英國海關務必隨身備妥：<strong>① 護照 ② 住宿訂房憑證 ③ 離境歐洲之星車票</strong>。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 憑證 1: 台北 -> 倫敦 -->
+            <div class="editorial-card overflow-hidden editorial-card-hover">
+                <div class="bg-sky-50 border-b border-slate-200 px-5 py-3 flex flex-wrap justify-between items-center gap-2">
+                    <span class="text-xs sm:text-sm font-bold text-sky-900 flex items-center gap-2">
+                        <i class="fa-solid fa-plane-departure"></i> 去程航班 · 台北桃園 ➔ 倫敦希斯洛
+                    </span>
+                    <span class="text-xs font-semibold bg-white border border-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full">飛行 14h 10m</span>
+                </div>
+                <div class="p-5">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-dashed border-slate-200">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-slate-900">TPE <span class="text-slate-400 mx-1">➔</span> LHR</div>
+                            <div class="text-xs sm:text-sm text-slate-500 mt-0.5">桃園機場 第一航廈 (T1) ➔ 倫敦希斯洛 第三航廈 (T3)</div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" data-copy="DKKVZI" data-label="訂位代號 DKKVZI" class="copy-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-900 hover:text-white text-xs font-mono font-bold flex items-center gap-1.5 transition">
+                                <span>PNR: DKKVZI</span>
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                            <button type="button" data-copy="2972426657702" data-label="機票號碼" class="copy-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-900 hover:text-white text-xs font-mono font-bold flex items-center gap-1.5 transition">
+                                <span>票號: 2972426657702</span>
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4 text-sm">
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <div class="text-[11px] font-semibold text-slate-500">出發時間 (台灣)</div>
+                            <div class="font-bold text-slate-900 text-base mt-0.5">2026/11/28 10:45</div>
+                            <div class="text-xs font-semibold text-sky-700 mt-0.5">桃園 T1</div>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <div class="text-[11px] font-semibold text-slate-500">抵達時間 (英國)</div>
+                            <div class="font-bold text-slate-900 text-base mt-0.5">2026/11/28 16:55</div>
+                            <div class="text-xs text-slate-500 mt-0.5">台灣 11/29 00:55</div>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <div class="text-[11px] font-semibold text-slate-500">機票費用</div>
+                            <div class="font-bold text-slate-900 text-base mt-0.5">約 NT$ 12,000</div>
+                            <div class="text-xs text-emerald-600 font-semibold mt-0.5">已開票確認</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 憑證 2: 倫敦 -> 巴黎 (歐洲之星) -->
+            <div class="editorial-card overflow-hidden editorial-card-hover">
+                <div class="bg-emerald-50 border-b border-slate-200 px-5 py-3 flex flex-wrap justify-between items-center gap-2">
+                    <span class="text-xs sm:text-sm font-bold text-emerald-900 flex items-center gap-2">
+                        <i class="fa-solid fa-train"></i> 歐洲之星 Eurostar 9014 · 倫敦 ➔ 巴黎
+                    </span>
+                    <span class="text-xs font-semibold bg-white border border-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full">Standard 標準座</span>
+                </div>
+                <div class="p-5">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-dashed border-slate-200">
+                        <div>
+                            <div class="text-xl sm:text-2xl font-bold text-slate-900">London St Pancras <span class="text-slate-400 mx-1">➔</span> Paris Gare du Nord</div>
+                            <div class="text-xs sm:text-sm text-slate-500 mt-0.5">倫敦聖潘克拉斯車站 ➔ 巴黎北站 (車程約 2h 20m)</div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" data-copy="CGF7HJ" data-label="歐洲之星代號 CGF7HJ" class="copy-btn px-3.5 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-slate-900 hover:text-white text-xs font-mono font-bold flex items-center gap-1.5 transition">
+                                <span>PNR: CGF7HJ</span>
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                            <button type="button" data-copy="133521216" data-label="車票號碼 133521216" class="copy-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-900 hover:text-white text-xs font-mono font-bold flex items-center gap-1.5 transition">
+                                <span>票號: 133521216</span>
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 text-sm">
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <div class="text-[11px] font-semibold text-slate-500">出發 (英國時間)</div>
+                            <div class="font-bold text-slate-900 mt-0.5">12/01 09:31</div>
+                            <div class="text-[11px] font-bold text-rose-600 mt-0.5">08:16 前務必抵達</div>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <div class="text-[11px] font-semibold text-slate-500">抵達 (法國時間)</div>
+                            <div class="font-bold text-slate-900 mt-0.5">12/01 12:51</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">台灣 16:31~19:51</div>
+                        </div>
+                        <div class="bg-amber-50/70 p-3 rounded-xl border border-amber-200">
+                            <div class="text-[11px] font-semibold text-amber-800">車廂 / 座位</div>
+                            <div class="font-bold text-slate-900 text-base mt-0.5">9 車 · 52 號</div>
+                            <div class="text-[11px] text-slate-600 mt-0.5">Coach 9, Seat 52</div>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <div class="text-[11px] font-semibold text-slate-500">票價與行李</div>
+                            <div class="font-bold text-slate-900 mt-0.5">NT$ 3,267</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">2大件(≤85cm)+1手提</div>
+                        </div>
+                    </div>
+                    <div class="mt-4 bg-rose-50 border border-rose-200 p-3 rounded-xl text-xs text-rose-900 font-medium flex items-start gap-2">
+                        <i class="fa-solid fa-triangle-exclamation text-rose-600 mt-0.5"></i>
+                        <span>剪票口於發車前 1.5 小時開放、<strong>出發前 30 分鐘準時關閉</strong>，需過英法雙邊境與行李 X 光安檢。</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 憑證 3: 巴黎 -> 布拉格 -->
+            <div class="editorial-card overflow-hidden editorial-card-hover">
+                <div class="bg-rose-50 border-b border-slate-200 px-5 py-3 flex flex-wrap justify-between items-center gap-2">
+                    <span class="text-xs sm:text-sm font-bold text-rose-900 flex items-center gap-2">
+                        <i class="fa-solid fa-plane-up"></i> 法國泛航航空 Transavia TO4394 · 巴黎 ➔ 布拉格
+                    </span>
+                    <span class="text-xs font-semibold bg-white border border-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full">飛行 1h 45m</span>
+                </div>
+                <div class="p-5">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-dashed border-slate-200">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-slate-900">ORY (T3) <span class="text-slate-400 mx-1">➔</span> PRG (T2)</div>
+                            <div class="text-xs sm:text-sm text-slate-500 mt-0.5">巴黎奧利機場 T3 ➔ 布拉格瓦茨拉夫·哈維爾機場 T2</div>
+                        </div>
+                        <button type="button" data-copy="1616335435280282" data-label="訂位編號 1616335435280282" class="copy-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-900 hover:text-white text-xs font-mono font-bold flex items-center gap-1.5 transition">
+                            <span>Booking: 1616335435280282</span>
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4 text-sm">
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <div class="text-[11px] font-semibold text-slate-500">出發時間 (巴黎)</div>
+                            <div class="font-bold text-slate-900 mt-0.5">2026/12/06 11:55</div>
+                            <div class="text-xs text-slate-500 mt-0.5">奧利機場 T3</div>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <div class="text-[11px] font-semibold text-slate-500">抵達時間 (布拉格)</div>
+                            <div class="font-bold text-slate-900 mt-0.5">2026/12/06 13:40</div>
+                            <div class="text-xs text-slate-500 mt-0.5">台灣 18:55 - 20:40</div>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1 flex items-center">
+                            <a href="https://maps.app.goo.gl/6Kx8H3HfPKwKQc3w8" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-route"></i> 飯店去奧利機場路線
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. 住宿導航區塊 ==================== -->
+        <section id="tab-hotels" class="tab-content hidden space-y-5">
+            <div class="editorial-card p-5 editorial-card-hover">
+                <div class="flex flex-wrap justify-between items-start gap-3 mb-3">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200 mb-2">🇬🇧 倫敦 · 11/28 - 12/01 (3晚)</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900">Premier Inn London Heathrow Airport Terminal 4</h3>
+                        <p class="text-xs sm:text-sm text-slate-500">希斯洛機場第四航廈普瑞米爾飯店</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" data-copy="1803317328" data-label="Premier Inn 訂單編號 1803317328" class="copy-btn px-3.5 py-2 rounded-full border border-sky-200 bg-sky-50 hover:bg-slate-900 hover:text-white text-sky-900 text-xs font-mono font-bold flex items-center gap-1.5 transition">
+                            <span>訂單編號: 1803317328</span>
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                        <a href="https://maps.app.goo.gl/RxymLyCmAX5UX7tE6" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot"></i> Google Maps 導航
+                        </a>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm bg-slate-50 p-3.5 rounded-2xl border border-slate-100 mb-3">
+                    <div>
+                        <span class="text-slate-500 font-semibold block">訂房訂單編號</span>
+                        <span class="font-mono font-bold text-sky-800">1803317328</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 font-semibold block">飯店地址 / 導航郵遞區號</span>
+                        <span class="font-bold text-slate-900">Sheffield Rd, Heathrow, TW6 3FH (導航 TW6 3AF)</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 font-semibold block">電話 & 入退房時間</span>
+                        <span class="font-bold text-slate-900">+44 333 234 6600 ｜ 15:00 入住 / 12:00 退房</span>
+                    </div>
+                </div>
+                <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc list-inside leading-relaxed">
+                    <li><strong>航廈步行：</strong>從第 4 航廈經室內有蓋無障礙步道步行約 6～10 分鐘（可推行李車）。</li>
+                    <li><strong>跨航廈轉乘：</strong>抵達 LHR T3 後，可搭免費機場轉乘列車前往第 4 航廈。</li>
+                    <li><strong>前往聖潘克拉斯車站 (12/1)：</strong>T4 搭 Piccadilly Line 直達 King's Cross St. Pancras 約 1 小時 18 分 (£5.90)。<a href="https://maps.app.goo.gl/RJLrjh4n5zWP4GCN7" target="_blank" rel="noopener noreferrer" class="underline font-bold text-sky-700 ml-1">開啟路線圖 ↗</a></li>
+                </ul>
+            </div>
+
+            <div class="editorial-card p-5 editorial-card-hover">
+                <div class="flex flex-wrap justify-between items-start gap-3 mb-3">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200 mb-2">🇫🇷 巴黎 · 12/01 - 12/06</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900">Novotel Paris Est Centre de Conférence</h3>
+                        <p class="text-xs sm:text-sm text-slate-500">諾富特巴黎東部酒店 (四星級)</p>
+                    </div>
+                    <a href="https://maps.app.goo.gl/Dg2ErMRRBDG3ptFa9" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5">
+                        <i class="fa-solid fa-location-dot"></i> Google Maps 導航
+                    </a>
+                </div>
+                <div class="text-xs sm:text-sm bg-slate-50 p-3.5 rounded-2xl border border-slate-100 mb-3">
+                    <span class="text-slate-500 font-semibold block">飯店地址</span>
+                    <span class="font-bold text-slate-900">1 Av. de la République, 93170 Bagnolet, 法國</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    位於巴黎東郊巴尼奧雷（Bagnolet），<strong>步行約 3～5 分鐘可達地鐵 3 號線加列尼站（Gallieni）</strong>與國際巴士總站，前往巴黎市中心約需 15～30 分鐘。
+                </p>
+            </div>
+
+            <div class="editorial-card p-5 editorial-card-hover">
+                <div class="flex flex-wrap justify-between items-start gap-3 mb-2">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 mb-2">🇨🇿 布拉格 · 12/06 起</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900">OREA Hotel Andel's Praha</h3>
+                        <p class="text-xs sm:text-sm text-slate-500">布拉格安德爾奧雷亞酒店</p>
+                    </div>
+                    <a href="https://maps.app.goo.gl/vymmkJWW7r8Qtztq7" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5">
+                        <i class="fa-solid fa-location-dot"></i> Google Maps 導航
+                    </a>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    鄰近布拉格地鐵 B 線 <strong>Anděl 站</strong>與多條路面電車路線，周邊有 Nový Smíchov 大型購物中心與超市，前往老城廣場與查理大橋極為便利。
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== 4. 地鐵攻略區塊 ==================== -->
+        <section id="tab-guides" class="tab-content hidden space-y-5">
+            <div class="editorial-card p-5">
+                <div class="flex items-center gap-2.5 mb-4">
+                    <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-800 border border-sky-200 font-bold text-xs">🇬🇧 倫敦交通</span>
+                    <h3 class="text-lg font-bold text-slate-900">地鐵搭乘 & 感應刷卡守則</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                        <h4 class="font-bold text-slate-900 text-base mb-2">希斯洛機場進市區路線</h4>
+                        <ul class="space-y-2 leading-relaxed">
+                            <li>• <strong>皮卡迪利線 (Piccadilly Line 深藍線)：</strong>票價 <strong>£5.9/人</strong> (約 NT$256)，車程約 50 分鐘，每 3-6 分鐘一班，直達市中心與 King's Cross。</li>
+                            <li>• <strong>伊莉莎白線 (Elizabeth Line 紫線備案)：</strong>票價 <strong>£15.50/人</strong>，車程僅 30 分鐘，行經 Paddington、Tottenham Court Rd 等站。</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                        <h4 class="font-bold text-slate-900 text-base mb-2">每日扣款上限與刷卡鐵則</h4>
+                        <ul class="space-y-2 leading-relaxed">
+                            <li>• <strong>每日上限 (Daily Cap)：</strong>Zone 1-6 每日最高只扣 <strong>£16.3/人</strong> (約 NT$708)，超過不再扣款。</li>
+                            <li>• <strong>同卡進出原則：</strong>進站用 iPhone Apple Pay，出站<strong>必須用同一支手機</strong>（不可換手錶或實體卡）。地鐵進出都要刷，公車僅上車刷一次。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="editorial-card p-5">
+                <div class="flex items-center gap-2.5 mb-4">
+                    <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200 font-bold text-xs">🇫🇷 巴黎交通</span>
+                    <h3 class="text-lg font-bold text-slate-900">地鐵路線 & Navigo 週票攻略</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 mb-4">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                        <h4 class="font-bold text-slate-900 text-base mb-2">票價與週票推薦</h4>
+                        <ul class="space-y-2 leading-relaxed">
+                            <li>• <strong>Navigo 週票 (Semaine)：</strong><strong>€32.40</strong> (約 NT$1,173)，週一至週日無限搭乘（Zone 1-5 全區通用，含凡爾賽宮與機場）。</li>
+                            <li>• <strong>單程票 / 日票：</strong>單程 €2.55、日票 €12.30。本次週二抵達巴黎、週日離開，<strong>買 Navigo 週票最划算</strong>！</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                        <h4 class="font-bold text-slate-900 text-base mb-2">手機 App 購票注意事項</h4>
+                        <ul class="space-y-2 leading-relaxed">
+                            <li>• 下載 <strong>Île-de-France Mobilités</strong> App（iPhone 需更新至 iOS 17 以上），須<strong>人抵達法國當地後</strong>才可刷卡購買。</li>
+                            <li>• 購買週票需上傳大頭照（請先存在手機相簿），若擔心 App 異常亦可直接到巴黎北站窗口辦實體卡。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 text-xs sm:text-sm text-slate-700 space-y-1.5">
+                    <div class="font-bold text-slate-900 text-base mb-1">常用地鐵路線速查：</div>
+                    <p>• <strong>M1 (黃線)：</strong>凱旋門、香榭麗舍大道、協和廣場、羅浮宮、巴士底廣場</p>
+                    <p>• <strong>M3 (橄欖綠線)：</strong>飯店 Gallieni 站直達巴黎歌劇院 (Opéra)、聖拉扎爾車站</p>
+                    <p>• <strong>M4 (紫線) / M12 (深綠線)：</strong>巴黎北站、聖母院、盧森堡公園、蒙馬特聖心堂</p>
+                    <p>• <strong>M14 (深紫線)：</strong>市中心直達巴黎奧利機場 (Aéroport d'Orly)</p>
+                </div>
+            </div>
+
+            <div class="editorial-card p-5">
+                <div class="flex items-center gap-2.5 mb-4">
+                    <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-bold text-xs">🇨🇿 布拉格交通</span>
+                    <h3 class="text-lg font-bold text-slate-900">機場接駁 & PID 車票攻略</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                        <h4 class="font-bold text-slate-900 text-base mb-2">布拉格機場 (PRG) 進市區</h4>
+                        <ul class="space-y-2 leading-relaxed">
+                            <li>• <strong>Trolleybus 59 號線：</strong>於機場 T2 出口搭乘無軌電車 59 號至終點站 <strong>Nádraží Veleslavín</strong>，轉乘地鐵綠線 A 進市區（約 35 分鐘）。</li>
+                            <li>• <strong>前往 OREA Hotel Andel's：</strong>搭 191 號公車或轉乘地鐵黃線 B 至 <strong>Anděl 站</strong>即達。</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                        <h4 class="font-bold text-slate-900 text-base mb-2">PID Lítačka 車票與打卡規則</h4>
+                        <ul class="space-y-2 leading-relaxed">
+                            <li>• <strong>時間制通票：</strong>30 分鐘票 <strong>30 Kč</strong>、90 分鐘票 <strong>40 Kč</strong>、24 小時票 <strong>120 Kč</strong>（地鐵、電車、公車通用）。</li>
+                            <li>• <strong>重要提醒：</strong>紙本票第一次上車務必插入黃色打票機印時間；推薦下載官方 <strong>PID Lítačka</strong> App 直接線上購票啟用，無需找打票機！</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. 必吃美食區塊 ==================== -->
+        <section id="tab-food" class="tab-content hidden space-y-4">
+            <div class="editorial-card p-4 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h3 class="font-bold text-slate-900 text-base sm:text-lg">三國必吃餐廳 & 經典料理推薦</h3>
+                    <p class="text-xs text-slate-500">精選順路好店、平價排隊名店與道地甜點</p>
+                </div>
+                <div class="flex gap-1.5">
+                    <button type="button" data-food-country="all" class="food-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white">全部</button>
+                    <button type="button" data-food-country="UK" class="food-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">🇬🇧 倫敦</button>
+                    <button type="button" data-food-country="FR" class="food-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">🇫🇷 巴黎</button>
+                    <button type="button" data-food-country="CZ" class="food-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">🇨🇿 布拉格</button>
+                </div>
+            </div>
+
+            <div id="food-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- ==================== 6. 匯率換算與旅遊記帳 ==================== -->
+        <section id="tab-budget" class="tab-content hidden space-y-5">
+            <!-- 即時匯率換算器 -->
+            <div class="editorial-card p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-calculator text-slate-700"></i> 歐遊三幣即時換算器
+                    </h3>
+                    <span class="text-[11px] font-medium text-slate-500">參考匯率：£1 ≈ NT$43.5 ｜ €1 ≈ NT$36.2 ｜ 1 Kč ≈ NT$1.42</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                        <label class="text-xs font-bold text-slate-600 block mb-1">1. 輸入外幣金額</label>
+                        <input type="number" id="fx-amount" value="20" min="0" step="0.1" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-base font-bold text-slate-900 focus:outline-none focus:border-slate-900">
+                    </div>
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                        <label class="text-xs font-bold text-slate-600 block mb-1">2. 選擇幣別</label>
+                        <select id="fx-currency" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-slate-900">
+                            <option value="GBP">🇬🇧 英鎊 GBP (£)</option>
+                            <option value="EUR">🇫🇷 歐元 EUR (€)</option>
+                            <option value="CZK">🇨🇿 捷克克朗 CZK (Kč)</option>
+                        </select>
+                    </div>
+                    <div class="bg-slate-900 text-white p-3.5 rounded-2xl flex flex-col justify-center">
+                        <span class="text-[11px] text-slate-300 font-medium">約合新台幣 (TWD)</span>
+                        <div id="fx-result" class="text-2xl font-bold mt-0.5">NT$ 870</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 旅遊記帳本 -->
+            <div class="editorial-card p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900">隨身花費記帳本（自動儲存）</h3>
+                        <p class="text-xs text-slate-500">記錄餐飲、交通、門票與購物支出，自動換算台幣總額</p>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-full text-xs font-bold text-emerald-800" id="total-expense-badge">
+                        累計花費：NT$ 0
+                    </div>
+                </div>
+
+                <form id="expense-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 mb-5">
+                    <input type="text" id="exp-title" placeholder="項目名稱（如：波羅市場生蠔）" required class="sm:col-span-5 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-slate-900">
+                    <input type="number" id="exp-amount" placeholder="金額" step="0.01" min="0.01" required class="sm:col-span-3 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-slate-900">
+                    <select id="exp-curr" class="sm:col-span-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2.5 text-xs sm:text-sm font-semibold focus:outline-none focus:border-slate-900">
+                        <option value="GBP">£ GBP</option>
+                        <option value="EUR">€ EUR</option>
+                        <option value="CZK">Kč CZK</option>
+                        <option value="TWD">NT$ TWD</option>
+                    </select>
+                    <button type="submit" class="sm:col-span-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white py-2.5 text-xs sm:text-sm font-semibold">
+                        + 記一筆
+                    </button>
+                </form>
+
+                <div id="expense-list" class="space-y-2"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. 行前清單區塊 ==================== -->
+        <section id="tab-checklist" class="tab-content hidden space-y-5">
+            <div class="editorial-card p-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">行前準備 & 行李打包清單</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">勾選進度會自動儲存在您的裝置瀏覽器中</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="checklist-progress" class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
+                            已完成 0 / 0
+                        </span>
+                        <button type="button" id="reset-checklist-btn" class="px-3 py-1 rounded-full border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-600">
+                            重設
+                        </button>
+                    </div>
+                </div>
+
+                <form id="custom-task-form" class="flex gap-2 mb-5">
+                    <input type="text" id="new-task-input" placeholder="新增自訂待辦或行李項目..." class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:bg-white focus:border-slate-900">
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shrink-0 hover:bg-slate-800">
+                        + 新增
+                    </button>
+                </form>
+
+                <div id="checklist-container" class="space-y-5"></div>
+            </div>
+
+            <div class="editorial-card p-5">
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="text-base font-bold text-slate-900">隨身旅遊筆記本（自動保存）</h3>
+                    <span id="note-status" class="text-[11px] font-semibold text-emerald-700">✓ 已自動儲存</span>
+                </div>
+                <textarea id="personal-notes" rows="4" placeholder="在這裡記下想買的伴手禮、退稅提醒、或臨時更改的集合時間..." class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-xs sm:text-sm leading-relaxed focus:outline-none focus:bg-white focus:border-slate-900"></textarea>
+            </div>
+        </section>
+
+        <!-- ==================== 8. 三語溝通字卡區塊 ==================== -->
+        <section id="tab-phrasebook" class="tab-content hidden space-y-4">
+            <div class="editorial-card p-4 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h3 class="font-bold text-slate-900 text-base sm:text-lg">英 · 法 · 捷 三語隨身溝通大字卡</h3>
+                    <p class="text-xs text-slate-500">點擊任意字卡可放大成全螢幕大字卡，直接出示給海關、店員或路人</p>
+                </div>
+                <div class="flex gap-1.5">
+                    <button type="button" data-phrase-lang="all" class="phrase-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white">全部</button>
+                    <button type="button" data-phrase-lang="EN" class="phrase-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">🇬🇧 英文</button>
+                    <button type="button" data-phrase-lang="FR" class="phrase-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">🇫🇷 法文</button>
+                    <button type="button" data-phrase-lang="CZ" class="phrase-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">🇨🇿 捷克文</button>
+                </div>
+            </div>
+
+            <div id="phrase-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </section>
+
+    </main>
+
+    <footer class="max-w-4xl mx-auto px-4 mt-12 text-center text-xs text-slate-400 font-medium">
+        <p>2026 Europe Winter Solo Trip · 倫敦 · 巴黎 · 布拉格 · Bon Voyage</p>
+    </footer>
+
+    <script>
+        (function () {
+            // ==================== 密碼鎖模組 ====================
+            const SITE_PIN = '1128';
+            const UNLOCK_KEY = 'europe_trip_2026_locked_v4';
+            let pinBuffer = '';
+
+            function updatePinDots() {
+                const dots = document.querySelectorAll('#pin-dots span');
+                dots.forEach((dot, idx) => {
+                    dot.style.backgroundColor = idx < pinBuffer.length ? '#0F172A' : '#FFFFFF';
+                });
+            }
+
+            function handlePinDigit(digit) {
+                if (pinBuffer.length >= 4) return;
+                pinBuffer += String(digit);
+                updatePinDots();
+                const errEl = document.getElementById('lock-error');
+                if (errEl) errEl.classList.add('opacity-0');
+
+                if (pinBuffer.length === 4) {
+                    setTimeout(() => {
+                        if (pinBuffer === SITE_PIN) {
+                            try { sessionStorage.removeItem(UNLOCK_KEY); } catch (e) {}
+                            document.getElementById('lock-screen').classList.add('hidden');
+                            showToast('解鎖成功，歡迎回來');
+                        } else {
+                            if (errEl) errEl.classList.remove('opacity-0');
+                            const card = document.getElementById('lock-card');
+                            card.classList.remove('animate-shake');
+                            void card.offsetWidth;
+                            card.classList.add('animate-shake');
+                            pinBuffer = '';
+                            updatePinDots();
+                        }
+                    }, 120);
+                }
+            }
+
+            document.querySelectorAll('.pin-key').forEach(btn => {
+                btn.addEventListener('click', () => handlePinDigit(btn.dataset.pin));
+            });
+
+            document.getElementById('pin-clear-btn').addEventListener('click', () => {
+                pinBuffer = '';
+                updatePinDots();
+                document.getElementById('lock-error').classList.add('opacity-0');
+            });
+
+            document.getElementById('pin-back-btn').addEventListener('click', () => {
+                pinBuffer = pinBuffer.slice(0, -1);
+                updatePinDots();
+                document.getElementById('lock-error').classList.add('opacity-0');
+            });
+
+            document.getElementById('lock-trigger-btn').addEventListener('click', () => {
+                try { sessionStorage.setItem(UNLOCK_KEY, 'locked'); } catch (e) {}
+                pinBuffer = '';
+                updatePinDots();
+                document.getElementById('lock-screen').classList.remove('hidden');
+            });
+
+            try {
+                if (sessionStorage.getItem(UNLOCK_KEY) === 'locked') {
+                    document.getElementById('lock-screen').classList.remove('hidden');
+                }
+            } catch (e) {}
+
+            // ==================== 倒數計時器 ====================
+            function updateCountdown() {
+                const targetDate = new Date("2026-11-28T10:45:00+08:00").getTime();
+                const diff = targetDate - Date.now();
+                if (diff <= 0) {
+                    document.getElementById("countdown-label").textContent = "旅程已經展開！祝您一路順風平安";
+                    ["cd-days", "cd-hours", "cd-mins", "cd-secs"].forEach(id => {
+                        document.getElementById(id).textContent = "00";
+                    });
+                    return;
+                }
+                const days = Math.floor(diff / 86400000);
+                const hours = Math.floor((diff % 86400000) / 3600000);
+                const mins = Math.floor((diff % 3600000) / 60000);
+                const secs = Math.floor((diff % 60000) / 1000);
+                document.getElementById("cd-days").textContent = days;
+                document.getElementById("cd-hours").textContent = String(hours).padStart(2, '0');
+                document.getElementById("cd-mins").textContent = String(mins).padStart(2, '0');
+                document.getElementById("cd-secs").textContent = String(secs).padStart(2, '0');
+            }
+            setInterval(updateCountdown, 1000);
+            updateCountdown();
+
+            // ==================== 每日行程資料與渲染 ====================
+            const itineraryData = [
+                {
+                    day: "Day 1", date: "2026/11/28 (六)", country: "UK", city: "台北 ➔ 英國倫敦",
+                    twTime: "11/28 10:45 出發 ➔ 11/29 00:55 抵達",
+                    events: [
+                        {
+                            id: "d1_e1", time: "10:45 - 16:55", title: "搭乘航班前往倫敦希斯洛機場 (LHR T3)",
+                            desc: "辦理入境通關（備妥 UK-ETA、Premier Inn 訂單 1803317328、歐洲之星車票），搭免費機場列車前往 T4 飯店放行李。",
+                            tag: "跨國航班", mustGo: false,
+                            imgQuery: "London Heathrow Airport Terminal 3",
+                            defaultImg: "https://images.pexels.com/photos/2026324/pexels-photo-2026324.jpeg?auto=compress&cs=tinysrgb&w=800",
+                            fallbackImg: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Heathrow+Airport+Terminal+3+London",
+                            stations: [{ name: "Heathrow Terminal 4 地鐵站", url: "https://www.google.com/maps/search/?api=1&query=Heathrow+Terminal+4+Underground+Station+London" }]
+                        },
+                        {
+                            id: "d1_e2", time: "18:00 - 22:00", title: "Piccadilly Circus 皮卡迪利圓環聖誕夜遊",
+                            desc: "搭乘 Piccadilly Line 進市區，欣賞倫敦攝政街與皮卡迪利圓環華麗聖誕燈飾。晚餐推薦 Flat Iron 平價牛排。",
+                            tag: "地鐵進市區", mustGo: true,
+                            imgQuery: "Piccadilly Circus London Christmas lights",
+                            defaultImg: "https://images.pexels.com/photos/460672/pexels-photo-460672.jpeg?auto=compress&cs=tinysrgb&w=800",
+                            fallbackImg: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Piccadilly+Circus+London",
+                            stations: [{ name: "Piccadilly Circus 站 (深藍線)", url: "https://www.google.com/maps/search/?api=1&query=Piccadilly+Circus+Underground+Station+London" }]
+                        }
+                    ]
+                },
+                {
+                    day: "Day 2", date: "2026/11/29 (日)", country: "UK", city: "英國倫敦",
+                    twTime: "當地 08:00 = 台灣 16:00",
+                    events: [
+                        {
+                            id: "d2_e1", time: "09:00 - 12:00", title: "Sky Garden 空中花園 (免費預約門票)",
+                            desc: "360 度俯瞰泰晤士河、倫敦塔橋與碎片塔全景，享受高空早晨咖啡時光。",
+                            tag: "高空觀景", mustGo: true,
+                            imgQuery: "Sky Garden London view",
+                            defaultImg: "https://images.pexels.com/photos/1796715/pexels-photo-1796715.jpeg?auto=compress&cs=tinysrgb&w=800",
+                            fallbackImg: "https://images.unsplash.com/photo-1529655683826-aba9b3e77383?auto=format&fit=crop&w=800&q=80",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Sky+Garden+London",
+                            stations: [{ name: "Monument 紀念碑站", url: "https://www.google.com/maps/search/?api=1&query=Monument+Underground+Station+London" }]
+                        },
+                        {
+                            id: "d2_e2", time: "13:00 - 18:00", title: "波羅市場 (Borough Market) & 倫敦塔橋",
+                            desc: "必吃 Richard Haward's 生蠔、Bomba 西班牙海鮮飯與 Kappacasein 融化起司三明治，漫步泰晤士河畔欣賞倫敦塔橋。",
+                            tag: "美食 / 地標", mustGo: true,
+                            imgQuery: "Tower Bridge London",
+                            defaultImg: "https://images.pexels.com/photos/726484/pexels-photo-726484.jpeg?auto=compress&cs=tinysrgb&w=800",
+                            fallbackImg: "https://images.unsplash.com/photo-1513026705753-bc3fffca8bf4?auto=format&fit=crop&w=800&q=80",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Tower+Bridge+London",
+                            stations: [
+                                { name: "London Bridge 倫敦橋站", url: "https://www.google.com/maps/search/?api=1&query=London+Bridge+Underground+Station+London" },
+                                { name: "Tower Hill 塔丘站", url: "https://www.google.com/maps/search/?api=1&query=Tower+Hill+Underground+Station+London" }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    day: "Day 3", date: "2026/11/30 (一)", country: "UK", city: "英國倫敦",
+                    twTime: "當地 08:00 = 台灣 16:00",
+                    events: [
+                        {
+                            id: "d3_e1", time: "09:00 - 14:00", title: "白金漢宮 ➔ 聖詹姆士公園 ➔ 大英博物館",
+                            desc: "上午觀賞白金漢宮外觀與衛兵交接，隨後前往大英博物館欣賞羅塞塔石碑與帕德嫩雕塑。",
+                            tag: "皇室 / 博物館", mustGo: true,
+                            imgQuery: "Buckingham Palace London",
+                            defaultImg: "https://images.pexels.com/photos/220887/pexels-photo-220887.jpeg?auto=compress&cs=tinysrgb&w=800",
+                            fallbackImg: "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=800&q=80",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Buckingham+Palace+London",
+                            stations: [
+                                { name: "Green Park 綠園站 (近白金漢宮)", url: "https://www.google.com/maps/search/?api=1&query=Green+Park+Underground+Station+London" },
+                                { name: "Tottenham Court Rd 站 (近大英博物館)", url: "https://www.google.com/maps/search/?api=1&query=Tottenham+Court+Road+Underground+Station+London" }
+                            ]
+                        },
+                        {
+                            id: "d3_e2", time: "15:00 - 19:00", title: "Camden Lock Market 肯頓市集",
+                            desc: "探索倫敦最具個性的龐克運河市集，品嚐異國街頭小吃與特色古著小店。",
+                            tag: "運河市集", mustGo: false,
+                            imgQuery: "Camden Lock Market London",
+                            defaultImg: "https://images.pexels.com/photos/258117/pexels-photo-258117.jpeg?auto=compress&cs=tinysrgb&w=800",
+                            fallbackImg: "https://images.unsplash.com/photo-1520986606214-8b456906c813?auto=format&fit=crop&w=800&q=80",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Camden+Lock+Market+London",
+                            stations: [{ name: "Camden Town 肯頓鎮站 (黑線)", url: "https://www.google.com/maps/search/?api=1&query=Camden+Town+Underground+Station+London" }]
+                        }
+                    ]
+                },
+                {
+                    day: "Day 4", date: "2026/12/01 (二)", country: "FR", city: "倫敦 ➔ 法國巴黎",
+                    twTime: "歐洲之星 16:31 ~ 19:51 (台灣時間)",
+                    events: [
+                        {
+                            id: "d4_e1", time: "06:10 - 08:16", title: "退房搭地鐵前往聖潘克拉斯車站 (St Pancras)",
+                            desc: "從 Heathrow T4 搭 Piccadilly Line 直達（約 78 分鐘），務必於 08:16 前抵達辦理出境安檢。",
+                            tag: "Piccadilly Line", mustGo: false,
+                            imgQuery: "St Pancras International Station London",
+                            defaultImg: "https://images.pexels.com/photos/374870/pexels-photo-374870.jpeg?auto=compress&cs=tinysrgb&w=800",
+                            fallbackImg: "https://images.unsplash.com/photo-1526129318478-62ed807ebdf9?auto=format&fit=crop&w=800&q=80",
+                            spotMap: "https://maps.app.goo.gl/rBGmxN1m9RcXgobS9",
+                            stations: [{ name: "King's Cross St. Pancras 車站", url: "https://maps.app.goo.gl/rBGmxN1m9RcXgobS9" }]
+                        },
+                        {
+                            id: "d4_e2", time: "09:31 - 12:51", title: "歐洲之星 Eurostar 9014 直達巴黎北站",
+                            desc: "9 號車廂 52 號座。抵達後購買 Navigo 週票 (€32.40)，前往 Novotel Paris Est 寄放行李。",
+                            tag: "歐洲之星", mustGo: true,
+                            imgQuery: "Eurostar train St Pancras Paris",
+                            defaultImg: "https://images.pexels.com/photos/163856/pexels-photo-163856.jpeg?auto=compress&cs=tinysrgb&w=800",
+                            fallbackImg: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=800&q=80",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Gare+du+Nord+Paris",
+                            stations: [
+                                { name: "Gare du Nord 巴黎北站 (M4/M5)", url: "https://www.google.com/maps/search/?api=1&query=Gare+du+Nord+Metro+Paris" },
+                                { name: "Gallieni 加列尼站 (M3·近飯店)", url: "https://www.google.com/maps/search/?api=1&query=Gallieni+Metro+Station+Bagnolet" }
+                            ]
+                        },
+                        {
+                            id: "d4_e3", time: "13:00 - 18:00", title: "Bel Est 商場 & 巴黎市區逛街",
+                            desc: "採買生活補給品與零食，感受巴黎十二月的聖誕街頭氛圍。",
+                            tag: "逛街補給", mustGo: false,
+                            imgQuery: "Paris Seine River winter",
+                            defaultImg: "https://images.pexels.com/photos/2363/france-landmark-lights-night.jpg?auto=compress&cs=tinysrgb&w=800",
+                            fallbackImg: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Centre+Commercial+Bel+Est+Bagnolet",
+                            stations: [{ name: "Bel Est 商場 / Gallieni 站", url: "https://www.google.com/maps/search/?api=1&query=Centre+Commercial+Bel+Est+Bagnolet" }]
+                        }
+                    ]
+                },
+                {
+                    day: "Day 5", date: "2026/12/02 (三)", country: "FR", city: "法國諾曼第 · 聖米歇爾山",
+                    twTime: "當地 07:00-20:30 = 台灣 14:00 - 隔日 03:30",
+                    events: [
+                        {
+                            id: "d5_e1", time: "07:00 - 20:30", title: "聖米歇爾山 (Mont-Saint-Michel) 中文團一日遊",
+                            desc: "全日跟團往返世界文化遺產「西方奇蹟」聖米歇爾山，海邊風大請務必穿著防風保暖衣物。",
+                            tag: "中文一日遊", mustGo: true,
+                            imgQuery: "Mont Saint Michel France",
+                            defaultImg: "https://images.pexels.com/photos/2884867/pexels-photo-2884867.jpeg?auto=compress&cs=tinysrgb&w=800",
+                            fallbackImg: "https://images.unsplash.com/photo-1596436889106-be35e843f974?auto=format&fit=crop&w=800&q=80",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Mont+Saint+Michel+France",
+                            stations: [{ name: "聖米歇爾山遊客中心位置", url: "https://www.google.com/maps/search/?api=1&query=Mont+Saint+Michel+France" }]
+                        }
+                    ]
+                },
+                {
+                    day: "Day 6", date: "2026/12/03 (四)", country: "FR", city: "法國巴黎",
+                    twTime: "當地 08:00 = 台灣 15:00",
+                    events: [
+                        {
+                            id: "d6_e1", time: "09:00 - 15:00", title: "羅浮宮 (Musée du Louvre)",
+                            desc: "建議提前預約場次入場，朝聖《蒙娜麗莎》、勝利女神像與玻璃金字塔。",
+                            tag: "世界級博物館", mustGo: true,
+                            imgQuery: "Louvre Museum Paris pyramid",
+                            defaultImg: "https://images.pexels.com/photos/2675268/pexels-photo-2675268.jpeg?auto=compress&cs=tinysrgb&w=800",
+                            fallbackImg: "https://images.unsplash.com/photo-1565099824688-e93eb20fe622?auto=format&fit=crop&w=800&q=80",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Louvre+Museum+Paris",
+                            stations: [{ name: "Palais Royal - Musée du Louvre (M1/M7)", url: "https://www.google.com/maps/search/?api=1&query=Palais+Royal+Musee+du+Louvre+Metro+Paris" }]
+                        },
+                        {
+                            id: "d6_e2", time: "15:30 - 19:00", title: "杜樂麗花園 ➔ 協和廣場 ➔ 瑪黑區散步",
+                            desc: "順路到 Angelina 喝招牌濃郁熱巧克力與蒙布朗，再到瑪黑區吃 L'As du Fallafel 口袋餅。",
+                            tag: "城市漫步", mustGo: false,
+                            imgQuery: "Jardin des Tuileries Paris",
+                            defaultImg: "https://images.pexels.com/photos/532826/pexels-photo-532826.jpeg?auto=compress&cs=tinysrgb&w=800",
+                            fallbackImg: "https://images.unsplash.com/photo-1550340499-a6c60fc8287c?auto=format&fit=crop&w=800&q=80",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Jardin+des+Tuileries+Paris",
+                            stations: [
+                                { name: "Concorde 協和廣場站 (M1/M8/M12)", url: "https://www.google.com/maps/search/?api=1&query=Concorde+Metro+Station+Paris" },
+                                { name: "Saint-Paul 聖保羅站 (M1·瑪黑區)", url: "https://www.google.com/maps/search/?api=1&query=Saint-Paul+Metro+Station+Paris" }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    day: "Day 7", date: "2026/12/04 (五)", country: "FR", city: "法國巴黎",
+                    twTime: "當地 08:00 = 台灣 15:00",
+                    events: [
+                        {
+                            id: "d7_e1", time: "09:30 - 13:00", title: "夏樂宮 ➔ 艾菲爾鐵塔 (巴黎鐵塔)",
+                            desc: "在夏樂宮廣場拍攝巴黎鐵塔最佳全景，近距離感受鐵塔壯麗。",
+                            tag: "經典地標", mustGo: true,
+                            imgQuery: "Eiffel Tower Paris Trocadero",
+                            defaultImg: "https://images.pexels.com/photos/338515/pexels-photo-338515.jpeg?auto=compress&cs=tinysrgb&w=800",
+                            fallbackImg: "https://images.unsplash.com/photo-1543349689-9a4d426bee8e?auto=format&fit=crop&w=800&q=80",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Eiffel+Tower+Paris",
+                            stations: [
+                                { name: "Trocadéro 夏樂宮站 (M6/M9)", url: "https://www.google.com/maps/search/?api=1&query=Trocadero+Metro+Station+Paris" },
+                                { name: "Bir-Hakeim 站 (M6)", url: "https://www.google.com/maps/search/?api=1&query=Bir-Hakeim+Metro+Station+Paris" }
+                            ]
+                        },
+                        {
+                            id: "d7_e2", time: "14:00 - 19:00", title: "凱旋門 ➔ 香榭麗舍大道 ➔ 蒙田大道",
+                            desc: "逛遍巴黎最經典的聖誕燈飾大道，登凱旋門俯瞰十二大道放射狀夜景。",
+                            tag: "聖誕燈飾", mustGo: true,
+                            imgQuery: "Arc de Triomphe Champs Elysees Paris",
+                            defaultImg: "https://images.pexels.com/photos/1308940/pexels-photo-1308940.jpeg?auto=compress&cs=tinysrgb&w=800",
+                            fallbackImg: "https://images.unsplash.com/photo-1509439581779-6298f75bf6e5?auto=format&fit=crop&w=800&q=80",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Arc+de+Triomphe+Paris",
+                            stations: [{ name: "Charles de Gaulle - Étoile 凱旋門站 (M1/M2/M6)", url: "https://www.google.com/maps/search/?api=1&query=Charles+de+Gaulle+Etoile+Metro+Paris" }]
+                        }
+                    ]
+                },
+                {
+                    day: "Day 8", date: "2026/12/05 (六)", country: "FR", city: "法國巴黎",
+                    twTime: "當地 08:00 = 台灣 15:00",
+                    events: [
+                        {
+                            id: "d8_e1", time: "10:00 - 16:00", title: "老佛爺百貨公司 (Galeries Lafayette)",
+                            desc: "欣賞華麗彩繪玻璃穹頂與巨型聖誕樹，頂樓露台可免費遠眺巴黎歌劇院與鐵塔，購物滿 €100.01 可辦退稅。",
+                            tag: "購物 / 退稅", mustGo: true,
+                            imgQuery: "Galeries Lafayette Haussmann Paris Christmas tree",
+                            defaultImg: "https://images.pexels.com/photos/714258/pexels-photo-714258.jpeg?auto=compress&cs=tinysrgb&w=800",
+                            fallbackImg: "https://images.unsplash.com/photo-1549144511-f099e773c147?auto=format&fit=crop&w=800&q=80",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Galeries+Lafayette+Haussmann+Paris",
+                            stations: [{ name: "Chaussée d'Antin - La Fayette (M7/M9)", url: "https://www.google.com/maps/search/?api=1&query=Chaussee+d%27Antin+La+Fayette+Metro+Paris" }]
+                        },
+                        {
+                            id: "d8_e2", time: "16:30 - 20:00", title: "巴黎歌劇院周邊晚餐 & 整理行李",
+                            desc: "推薦 Bouillon Chartier 百年平價法式餐廳品嚐油封鴨腿與法式烤蝸牛，回飯店打包行李。",
+                            tag: "法式晚餐", mustGo: false,
+                            imgQuery: "Palais Garnier Paris Opera",
+                            defaultImg: "https://images.pexels.com/photos/2901209/pexels-photo-2901209.jpeg?auto=compress&cs=tinysrgb&w=800",
+                            fallbackImg: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=800&q=80",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Palais+Garnier+Paris",
+                            stations: [{ name: "Opéra 歌劇院站 (M3/M7/M8)", url: "https://www.google.com/maps/search/?api=1&query=Opera+Metro+Station+Paris" }]
+                        }
+                    ]
+                },
+                {
+                    day: "Day 9", date: "2026/12/06 (日)", country: "CZ", city: "巴黎 ➔ 捷克布拉格",
+                    twTime: "航班 18:55 - 20:40 (台灣時間)",
+                    events: [
+                        {
+                            id: "d9_e1", time: "08:30 - 10:00", title: "前往巴黎奧利機場 (ORY T3)",
+                            desc: "預留充足時間辦理託運與安檢（可搭地鐵 M14 直達奧利機場站）。",
+                            tag: "地鐵 M14", mustGo: false,
+                            imgQuery: "Paris Orly Airport",
+                            defaultImg: "https://images.pexels.com/photos/912050/pexels-photo-912050.jpeg?auto=compress&cs=tinysrgb&w=800",
+                            fallbackImg: "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=800&q=80",
+                            spotMap: "https://maps.app.goo.gl/XkZYDqVwH34NyrC27",
+                            stations: [{ name: "Aéroport d'Orly 奧利機場地鐵站 (M14)", url: "https://www.google.com/maps/search/?api=1&query=Aeroport+d%27Orly+Metro+Station+Paris" }]
+                        },
+                        {
+                            id: "d9_e2", time: "11:55 - 13:40", title: "法國泛航航空 TO4394 飛往布拉格 (PRG T2)",
+                            desc: "抵達布拉格瓦茨拉夫·哈維爾機場，入住 OREA Hotel Andel's，晚上逛老城廣場聖誕市集喝熱紅酒與肉桂捲！",
+                            tag: "抵達捷克", mustGo: true,
+                            imgQuery: "Prague Old Town Square Christmas Market",
+                            defaultImg: "https://images.pexels.com/photos/753339/pexels-photo-753339.jpeg?auto=compress&cs=tinysrgb&w=800",
+                            fallbackImg: "https://images.unsplash.com/photo-1541849546-216549ae216d?auto=format&fit=crop&w=800&q=80",
+                            spotMap: "https://www.google.com/maps/search/?api=1&query=Old+Town+Square+Prague",
+                            stations: [{ name: "Anděl 地鐵站 (布拉格黃線 B)", url: "https://www.google.com/maps/search/?api=1&query=Andel+Metro+Station+Prague" }]
+                        }
+                    ]
+                }
+            ];
+
+            const STATE_KEY = 'europe_trip_2026_state_v4';
+            function loadAppState() {
+                try {
+                    return JSON.parse(localStorage.getItem(STATE_KEY)) || { checkins: {}, notes: {}, customPhotos: {} };
+                } catch (e) {
+                    return { checkins: {}, notes: {}, customPhotos: {} };
+                }
+            }
+            function saveAppState(state) {
+                try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) {}
+            }
+
+            let activePhotoEventId = null;
+
+            function renderItinerary(filter = 'all') {
+                const container = document.getElementById('itinerary-list');
+                container.innerHTML = '';
+                const state = loadAppState();
+
+                const checkedCount = Object.values(state.checkins).filter(Boolean).length;
+                document.getElementById('checkin-summary').textContent = `已打卡 ${checkedCount} 站`;
+
+                const filtered = filter === 'all' ? itineraryData : itineraryData.filter(d => d.country === filter);
+                const headerBadge = {
+                    UK: 'bg-sky-50 text-sky-900 border-sky-200',
+                    FR: 'bg-rose-50 text-rose-900 border-rose-200',
+                    CZ: 'bg-amber-50 text-amber-900 border-amber-200'
+                };
+                const flagMap = { UK: '🇬🇧', FR: '🇫🇷', CZ: '🇨🇿' };
+
+                filtered.forEach(dayItem => {
+                    const eventsHtml = dayItem.events.map(ev => {
+                        const isChecked = !!state.checkins[ev.id];
+                        const savedNote = state.notes[ev.id] || '';
+                        const activeImg = state.customPhotos[ev.id] || ev.defaultImg;
+                        const googleImgUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(ev.imgQuery)}`;
+
+                        return `
+                            <div class="relative pl-5 pb-5 last:pb-0 border-l-2 border-slate-200 ml-2">
+                                <div class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full ${isChecked ? 'bg-emerald-500 ring-4 ring-emerald-100' : 'bg-slate-900'}"></div>
+                                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 bg-slate-50/70 border border-slate-200/80 rounded-2xl p-4">
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                                            <span class="text-xs font-mono font-bold bg-white border border-slate-200 text-slate-800 px-2.5 py-0.5 rounded-lg">${ev.time}</span>
+                                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-200/70 text-slate-700">${ev.tag}</span>
+                                            ${ev.mustGo ? '<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">必訪亮點</span>' : ''}
+                                        </div>
+                                        <h4 class="font-bold text-slate-900 text-base sm:text-lg leading-snug">${ev.title}</h4>
+                                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ev.desc}</p>
+
+                                        <div class="flex flex-wrap items-center gap-1.5 mt-3">
+                                            ${ev.stations.map(st => `
+                                                <a href="${st.url}" target="_blank" rel="noopener noreferrer"
+                                                   class="px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-slate-900 text-slate-800 text-xs font-semibold inline-flex items-center gap-1.5 transition">
+                                                    <i class="fa-solid fa-train-subway text-emerald-600"></i>
+                                                    <span>${st.name}</span>
+                                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                                                </a>
+                                            `).join('')}
+                                            <a href="${ev.spotMap}" target="_blank" rel="noopener noreferrer"
+                                               class="px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-slate-900 text-slate-800 text-xs font-semibold inline-flex items-center gap-1 transition">
+                                                <i class="fa-solid fa-location-dot text-rose-500"></i>
+                                                <span>景點地圖</span>
+                                            </a>
+                                            <a href="${googleImgUrl}" target="_blank" rel="noopener noreferrer"
+                                               class="px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-sky-600 text-sky-700 text-xs font-semibold inline-flex items-center gap-1 transition">
+                                                <i class="fa-brands fa-google"></i>
+                                                <span>Google 圖片</span>
+                                            </a>
+                                            <button type="button" data-checkin-id="${ev.id}"
+                                               class="checkin-toggle px-2.5 py-1 rounded-full border text-xs font-semibold inline-flex items-center gap-1 transition ${isChecked ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-900'}">
+                                                <i class="fa-solid ${isChecked ? 'fa-check' : 'fa-circle'} text-[10px]"></i>
+                                                <span>${isChecked ? '已打卡' : '打卡'}</span>
+                                            </button>
+                                        </div>
+
+                                        <div class="mt-2.5">
+                                            <input type="text" data-note-id="${ev.id}" value="${savedNote.replace(/"/g, '&quot;')}"
+                                                   placeholder="點此寫下該景點備忘（如預約號碼、想吃的餐點）..."
+                                                   class="spot-note-input w-full bg-white/80 border border-dashed border-slate-300 focus:border-solid focus:border-slate-900 rounded-xl px-3 py-1.5 text-xs text-slate-700 focus:outline-none">
+                                        </div>
+                                    </div>
+
+                                    <!-- 景點縮圖卡片 -->
+                                    <div class="sm:w-44 md:w-52 shrink-0">
+                                        <div data-photo-id="${ev.id}" data-photo-src="${activeImg}" data-photo-fallback="${ev.fallbackImg || ''}" data-photo-title="${ev.title.replace(/"/g, '&quot;')}" data-photo-query="${ev.imgQuery.replace(/"/g, '&quot;')}"
+                                             class="thumb-box group relative rounded-2xl overflow-hidden border border-slate-200 aspect-[16/10] bg-slate-900 cursor-pointer shadow-xs">
+                                            <img src="${activeImg}" alt="${ev.title}" referrerpolicy="no-referrer"
+                                                 onerror="if(this.dataset.triedFallback !== '1' && '${ev.fallbackImg || ''}'){ this.dataset.triedFallback='1'; this.src='${ev.fallbackImg || ''}'; } else { this.style.display='none'; }"
+                                                 class="w-full h-full object-cover relative z-10 group-hover:scale-105 transition-transform duration-300">
+                                            <div class="absolute inset-0 p-3 flex flex-col justify-between text-white pointer-events-none">
+                                                <span class="text-[10px] font-semibold uppercase tracking-wider bg-white/15 px-2 py-0.5 rounded-md w-fit">
+                                                    <i class="fa-solid fa-camera mr-1"></i>實景預覽
+                                                </span>
+                                                <span class="text-xs font-bold leading-snug line-clamp-2 pr-12">${ev.imgQuery}</span>
+                                            </div>
+                                            <span class="absolute bottom-2 right-2 z-20 bg-white/95 text-slate-900 text-[10px] font-bold px-2 py-0.5 rounded-full shadow">
+                                                <i class="fa-solid fa-magnifying-glass-plus"></i> 放大/換圖
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
+                    const card = `
+                        <article class="editorial-card overflow-hidden">
+                            <div class="px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 ${headerBadge[dayItem.country]}">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs">
+                                        ${flagMap[dayItem.country]} ${dayItem.day}
+                                    </span>
+                                    <h3 class="font-bold text-base sm:text-lg">${dayItem.date} · ${dayItem.city}</h3>
+                                </div>
+                                <span class="text-[11px] font-semibold bg-white/80 text-slate-700 px-3 py-1 rounded-full">
+                                    🇹🇼 ${dayItem.twTime}
+                                </span>
+                            </div>
+                            <div class="p-4 sm:p-5">
+                                ${eventsHtml}
+                            </div>
+                        </article>
+                    `;
+                    container.insertAdjacentHTML('beforeend', card);
+                });
+
+                bindItineraryEvents();
+            }
+
+            function bindItineraryEvents() {
+                document.querySelectorAll('.checkin-toggle').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = btn.dataset.checkinId;
+                        const state = loadAppState();
+                        state.checkins[id] = !state.checkins[id];
+                        saveAppState(state);
+                        const activeFilter = document.querySelector('.filter-btn.bg-slate-900')?.dataset.country || 'all';
+                        renderItinerary(activeFilter);
+                        showToast(state.checkins[id] ? '已完成景點打卡' : '已取消打卡');
+                    });
+                });
+
+                document.querySelectorAll('.spot-note-input').forEach(inp => {
+                    inp.addEventListener('change', () => {
+                        const id = inp.dataset.noteId;
+                        const state = loadAppState();
+                        state.notes[id] = inp.value.trim();
+                        saveAppState(state);
+                        showToast('景點筆記已儲存');
+                    });
+                });
+
+                document.querySelectorAll('.thumb-box').forEach(box => {
+                    box.addEventListener('click', () => {
+                        activePhotoEventId = box.dataset.photoId;
+                        const src = box.dataset.photoSrc;
+                        const fallbackSrc = box.dataset.photoFallback;
+                        const title = box.dataset.photoTitle;
+                        const query = box.dataset.photoQuery;
+
+                        const modal = document.getElementById('img-modal');
+                        const img = document.getElementById('modal-img');
+                        const fallback = document.getElementById('modal-fallback');
+
+                        img.classList.add('hidden');
+                        fallback.classList.remove('hidden');
+                        document.getElementById('modal-fallback-title').textContent = title;
+                        document.getElementById('modal-caption').textContent = title;
+                        document.getElementById('modal-google-link').href = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(query)}`;
+                        document.getElementById('custom-photo-url').value = '';
+
+                        let triedModalFallback = false;
+                        img.onload = () => {
+                            img.classList.remove('hidden');
+                            fallback.classList.add('hidden');
+                        };
+                        img.onerror = () => {
+                            if (!triedModalFallback && fallbackSrc) {
+                                triedModalFallback = true;
+                                img.src = fallbackSrc;
+                            } else {
+                                img.classList.add('hidden');
+                                fallback.classList.remove('hidden');
+                            }
+                        };
+                        img.src = src;
+                        modal.classList.remove('hidden');
+                    });
+                });
+            }
+
+            document.getElementById('save-photo-btn').addEventListener('click', () => {
+                const url = document.getElementById('custom-photo-url').value.trim();
+                if (!url || !activePhotoEventId) return;
+                const state = loadAppState();
+                state.customPhotos[activePhotoEventId] = url;
+                saveAppState(state);
+                document.getElementById('img-modal').classList.add('hidden');
+                const activeFilter = document.querySelector('.filter-btn.bg-slate-900')?.dataset.country || 'all';
+                renderItinerary(activeFilter);
+                showToast('已套用自訂圖片網址');
+            });
+
+            document.getElementById('close-img-modal').addEventListener('click', () => {
+                document.getElementById('img-modal').classList.add('hidden');
+            });
+            document.getElementById('img-modal').addEventListener('click', () => {
+                document.getElementById('img-modal').classList.add('hidden');
+            });
+            document.getElementById('img-modal-box').addEventListener('click', e => e.stopPropagation());
+
+            // ==================== 必吃美食資料與渲染 ====================
+            const foodData = [
+                { country: "UK", badge: "🇬🇧 倫敦 · 波羅市場", name: "Richard Haward's Oysters 鮮開生蠔", dish: "現開英國本土生蠔、檸檬 Tabasco 醬", price: "約 £8 - £14", tip: "波羅市場人氣最高攤位，建議上午 11 點前抵達避開長隊。", img: "https://images.pexels.com/photos/8969237/pexels-photo-8969237.jpeg?auto=compress&cs=tinysrgb&w=800", map: "https://www.google.com/maps/search/?api=1&query=Richard+Haward's+Oysters+Borough+Market" },
+                { country: "UK", badge: "🇬🇧 倫敦 · 蘇活/科芬園", name: "Flat Iron 平價神級牛排", dish: "招牌板腱牛排 Flat Iron Steak、松露起司菠菜", price: "約 £14 - £20", tip: "點餐附送免費爆米花，餐後還會發小菜刀代幣兌換免費海鹽焦糖冰淇淋。", img: "https://images.pexels.com/photos/3535383/pexels-photo-3535383.jpeg?auto=compress&cs=tinysrgb&w=800", map: "https://www.google.com/maps/search/?api=1&query=Flat+Iron+Covent+Garden+London" },
+                { country: "UK", badge: "🇬🇧 倫敦 · 市中心", name: "Poppies Fish & Chips 復古炸魚薯條", dish: "現炸鱈魚排 Cod、塔塔醬、青豆泥", price: "約 £16 - £22", tip: "倫敦最經典老牌炸魚薯條店，外酥內嫩不油膩。", img: "https://images.pexels.com/photos/12916901/pexels-photo-12916901.jpeg?auto=compress&cs=tinysrgb&w=800", map: "https://www.google.com/maps/search/?api=1&query=Poppies+Fish+%26+Chips+Soho+London" },
+                { country: "FR", badge: "🇫🇷 巴黎 · 歌劇院區", name: "Bouillon Chartier 百年平價法式餐廳", dish: "油封鴨腿 Confit de Canard、法式烤蝸牛、焦糖烤布蕾", price: "約 €15 - €25", tip: "1896 年開業的歷史名店，不接受訂位，建議 18:30 前去排隊。", img: "https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=800", map: "https://www.google.com/maps/search/?api=1&query=Bouillon+Chartier+Grands+Boulevards+Paris" },
+                { country: "FR", badge: "🇫🇷 巴黎 · 杜樂麗花園旁", name: "Angelina 百年甜點茶館", dish: "招牌熱巧克力 L'Africain、栗子蒙布朗 Mont-Blanc", price: "約 €18 - €24", tip: "外帶窗口免排內用長隊，可直接帶到杜樂麗花園長椅享用。", img: "https://images.pexels.com/photos/2135/food-france-morning-breakfast.jpg?auto=compress&cs=tinysrgb&w=800", map: "https://www.google.com/maps/search/?api=1&query=Angelina+Rue+de+Rivoli+Paris" },
+                { country: "FR", badge: "🇫🇷 巴黎 · 瑪黑區", name: "L'As du Fallafel 巴黎最強口袋餅", dish: "招牌鷹嘴豆泥蔬菜口袋餅 Fallafel Spécial", price: "約 €9 - €11", tip: "瑪黑區必吃街頭美食（週六安息日公休，週四逛瑪黑區正好可吃）。", img: "https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg?auto=compress&cs=tinysrgb&w=800", map: "https://www.google.com/maps/search/?api=1&query=L%27As+du+Fallafel+Paris" },
+                { country: "CZ", badge: "🇨🇿 布拉格 · 老城區", name: "Pork's 脆皮烤豬腳名店", dish: "慢烤脆皮豬腳 Pork Knuckle、皮爾森生啤酒 Pilsner Urquell", price: "約 390 - 480 Kč", tip: "靠近查理大橋，份量十足，建議先上官網預約時段。", img: "https://images.pexels.com/photos/323682/pexels-photo-323682.jpeg?auto=compress&cs=tinysrgb&w=800", map: "https://www.google.com/maps/search/?api=1&query=Pork's+Mostecka+Prague" },
+                { country: "CZ", badge: "🇨🇿 布拉格 · 聖誕市集", name: "Trdelník 現烤肉桂捲 & 熱紅酒", dish: "炭火現烤肉桂糖霜捲、Svařák 香料熱紅酒", price: "約 90 - 150 Kč", tip: "十二月老城廣場聖誕市集必買，冷天捧在手裡暖胃又好拍。", img: "https://images.pexels.com/photos/267308/pexels-photo-267308.jpeg?auto=compress&cs=tinysrgb&w=800", map: "https://www.google.com/maps/search/?api=1&query=Old+Town+Square+Prague" }
+            ];
+
+            function renderFood(filter = 'all') {
+                const grid = document.getElementById('food-grid');
+                grid.innerHTML = '';
+                const list = filter === 'all' ? foodData : foodData.filter(f => f.country === filter);
+                list.forEach(item => {
+                    grid.insertAdjacentHTML('beforeend', `
+                        <div class="editorial-card editorial-card-hover overflow-hidden flex flex-col justify-between">
+                            <div>
+                                <div class="h-44 bg-slate-100 relative overflow-hidden">
+                                    <img src="${item.img}" alt="${item.name}" referrerpolicy="no-referrer"
+                                         onerror="this.parentElement.style.display='none';"
+                                         class="w-full h-full object-cover">
+                                </div>
+                                <div class="p-5 pb-3">
+                                    <div class="flex items-center justify-between gap-2 mb-2">
+                                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">${item.badge}</span>
+                                        <span class="text-xs font-bold text-emerald-700">${item.price}</span>
+                                    </div>
+                                    <h4 class="font-bold text-slate-900 text-base sm:text-lg mb-1">${item.name}</h4>
+                                    <p class="text-xs sm:text-sm font-semibold text-slate-700 mb-2">必點：${item.dish}</p>
+                                    <p class="text-xs text-slate-500 leading-relaxed">${item.tip}</p>
+                                </div>
+                            </div>
+                            <div class="px-5 pb-5 pt-3 border-t border-slate-100 flex justify-end">
+                                <a href="${item.map}" target="_blank" rel="noopener noreferrer"
+                                   class="px-3.5 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-location-dot"></i> 開啟餐廳地圖
+                                </a>
+                            </div>
+                        </div>
+                    `);
+                });
+            }
+
+            // ==================== 匯率與旅遊記帳本 ====================
+            const FX_RATES = { GBP: 43.5, EUR: 36.2, CZK: 1.42, TWD: 1 };
+            const EXP_KEY = 'europe_trip_2026_expenses_v4';
+
+            function updateFxCalc() {
+                const amt = parseFloat(document.getElementById('fx-amount').value) || 0;
+                const curr = document.getElementById('fx-currency').value;
+                const twd = Math.round(amt * FX_RATES[curr]);
+                document.getElementById('fx-result').textContent = `NT$ ${twd.toLocaleString()}`;
+            }
+            document.getElementById('fx-amount').addEventListener('input', updateFxCalc);
+            document.getElementById('fx-currency').addEventListener('change', updateFxCalc);
+
+            function getExpenses() {
+                try { return JSON.parse(localStorage.getItem(EXP_KEY)) || []; } catch (e) { return []; }
+            }
+            function saveExpenses(list) {
+                try { localStorage.setItem(EXP_KEY, JSON.stringify(list)); } catch (e) {}
+                renderExpenses();
+            }
+
+            function renderExpenses() {
+                const list = getExpenses();
+                const container = document.getElementById('expense-list');
+                container.innerHTML = '';
+
+                let totalTwd = 0;
+                list.forEach(item => {
+                    totalTwd += Math.round(item.amount * (FX_RATES[item.curr] || 1));
+                });
+                document.getElementById('total-expense-badge').textContent = `累計花費：NT$ ${totalTwd.toLocaleString()}`;
+
+                if (list.length === 0) {
+                    container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">尚未有花費紀錄，上方輸入項目即可開始記帳</div>`;
+                    return;
+                }
+
+                list.forEach(item => {
+                    const twdVal = Math.round(item.amount * (FX_RATES[item.curr] || 1));
+                    container.insertAdjacentHTML('beforeend', `
+                        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <div>
+                                <div class="font-bold text-slate-900 text-xs sm:text-sm">${item.title}</div>
+                                <div class="text-[11px] text-slate-400">${item.date}</div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="text-right">
+                                    <div class="font-bold text-slate-900 text-xs sm:text-sm">${item.amount} ${item.curr}</div>
+                                    <div class="text-[11px] text-slate-500">≈ NT$ ${twdVal.toLocaleString()}</div>
+                                </div>
+                                <button type="button" data-del-exp="${item.id}" class="del-exp-btn text-slate-400 hover:text-rose-600 p-1.5">
+                                    <i class="fa-solid fa-trash-can text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `);
+                });
+
+                document.querySelectorAll('.del-exp-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const updated = getExpenses().filter(i => String(i.id) !== btn.dataset.delExp);
+                        saveExpenses(updated);
+                        showToast('已刪除花費紀錄');
+                    });
+                });
+            }
+
+            document.getElementById('expense-form').addEventListener('submit', e => {
+                e.preventDefault();
+                const title = document.getElementById('exp-title').value.trim();
+                const amount = parseFloat(document.getElementById('exp-amount').value);
+                const curr = document.getElementById('exp-curr').value;
+                if (!title || isNaN(amount) || amount <= 0) return;
+                const list = getExpenses();
+                list.unshift({
+                    id: Date.now(),
+                    title,
+                    amount,
+                    curr,
+                    date: new Date().toLocaleDateString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+                });
+                saveExpenses(list);
+                document.getElementById('exp-title').value = '';
+                document.getElementById('exp-amount').value = '';
+                showToast('已新增花費紀錄');
+            });
+
+            // ==================== 行前清單與筆記 ====================
+            const defaultChecklist = [
+                { id: 'c1', cat: '證件與海關必備（英國入境嚴格檢查）', text: '有效護照（確認效期半年以上，UK-ETA 已自動綁定）', checked: true },
+                { id: 'c2', cat: '證件與海關必備（英國入境嚴格檢查）', text: '紙本備份：Premier Inn 訂單 (1803317328)、法國飯店憑證、歐洲之星車票', checked: false },
+                { id: 'c3', cat: '證件與海關必備（英國入境嚴格檢查）', text: '手機相簿存好大頭照 1 張（巴黎購買 Navigo 週票 App 上傳用）', checked: false },
+                { id: 'c4', cat: '3C 與跨國轉接充電', text: '英規三孔轉接頭（G型）— 英國倫敦專用', checked: false },
+                { id: 'c5', cat: '3C 與跨國轉接充電', text: '歐規雙圓孔轉接頭（C/F型）— 法國巴黎＆捷克布拉格專用', checked: false },
+                { id: 'c6', cat: '3C 與跨國轉接充電', text: '海外感應信用卡（開啟 Apple Pay，倫敦地鐵需同卡進出）＆ 外幣現金', checked: false },
+                { id: 'c7', cat: '歐洲 11-12 月冬季保暖穿搭', text: '防風羽絨外套 / 大衣（聖米歇爾山海風極強，務必防風）', checked: false },
+                { id: 'c8', cat: '歐洲 11-12 月冬季保暖穿搭', text: '發熱衣、毛帽、圍巾、可觸控螢幕保暖手套', checked: false },
+                { id: 'c9', cat: '歐洲 11-12 月冬季保暖穿搭', text: '好走防滑的保暖鞋（應付石板路與日行萬步）', checked: false },
+                { id: 'c10', cat: '景點預約確認', text: '倫敦 Sky Garden 空中花園免費門票 QR Code（11/29 09:00）', checked: false },
+                { id: 'c11', cat: '景點預約確認', text: '聖米歇爾山中文團集合地點與憑證確認（12/02 07:00）', checked: false },
+                { id: 'c12', cat: '景點預約確認', text: '巴黎羅浮宮預約入場時間憑證（12/03 09:00）', checked: false }
+            ];
+
+            const LIST_KEY = 'europe_trip_2026_checklist_v4';
+            const NOTE_KEY = 'europe_trip_2026_notes_v4';
+
+            function getChecklist() {
+                try { return JSON.parse(localStorage.getItem(LIST_KEY)) || defaultChecklist; } catch (e) { return defaultChecklist; }
+            }
+            function saveChecklist(list) {
+                try { localStorage.setItem(LIST_KEY, JSON.stringify(list)); } catch (e) {}
+                renderChecklist();
+            }
+
+            function renderChecklist() {
+                const list = getChecklist();
+                const container = document.getElementById('checklist-container');
+                container.innerHTML = '';
+
+                const done = list.filter(i => i.checked).length;
+                document.getElementById('checklist-progress').textContent = `已完成 ${done} / ${list.length}`;
+
+                const cats = [...new Set(list.map(i => i.cat))];
+                cats.forEach(cat => {
+                    const items = list.filter(i => i.cat === cat);
+                    const itemsHtml = items.map(item => `
+                        <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer transition ${item.checked ? 'bg-emerald-50/50 opacity-75' : 'bg-slate-50/70 hover:bg-white'}">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <input type="checkbox" data-task-id="${item.id}" ${item.checked ? 'checked' : ''} class="task-checkbox w-4 h-4 accent-slate-900 rounded cursor-pointer shrink-0">
+                                <span class="text-xs sm:text-sm font-medium ${item.checked ? 'line-through text-slate-400' : 'text-slate-800'}">${item.text}</span>
+                            </div>
+                            ${item.custom ? `<button type="button" data-del-task="${item.id}" class="del-task-btn text-xs px-2 py-1 rounded-lg bg-rose-50 text-rose-700 font-semibold shrink-0">刪除</button>` : ''}
+                        </label>
+                    `).join('');
+
+                    container.insertAdjacentHTML('beforeend', `
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-xs sm:text-sm mb-2 px-3 py-1 rounded-lg bg-slate-100 inline-block">${cat}</h4>
+                            <div class="space-y-2">${itemsHtml}</div>
+                        </div>
+                    `);
+                });
+
+                document.querySelectorAll('.task-checkbox').forEach(cb => {
+                    cb.addEventListener('change', () => {
+                        const updated = getChecklist().map(i => i.id === cb.dataset.taskId ? { ...i, checked: cb.checked } : i);
+                        saveChecklist(updated);
+                    });
+                });
+
+                document.querySelectorAll('.del-task-btn').forEach(btn => {
+                    btn.addEventListener('click', e => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        saveChecklist(getChecklist().filter(i => i.id !== btn.dataset.delTask));
+                    });
+                });
+            }
+
+            document.getElementById('custom-task-form').addEventListener('submit', e => {
+                e.preventDefault();
+                const inp = document.getElementById('new-task-input');
+                const val = inp.value.trim();
+                if (!val) return;
+                const list = getChecklist();
+                list.push({ id: 'custom_' + Date.now(), cat: '自訂新增項目', text: val, checked: false, custom: true });
+                inp.value = '';
+                saveChecklist(list);
+                showToast('已新增清單項目');
+            });
+
+            document.getElementById('reset-checklist-btn').addEventListener('click', () => {
+                saveChecklist(defaultChecklist);
+                showToast('已重設為預設清單');
+            });
+
+            const notesArea = document.getElementById('personal-notes');
+            try {
+                const savedNote = localStorage.getItem(NOTE_KEY);
+                if (savedNote) notesArea.value = savedNote;
+            } catch (e) {}
+            notesArea.addEventListener('input', () => {
+                try { localStorage.setItem(NOTE_KEY, notesArea.value); } catch (e) {}
+                const st = document.getElementById('note-status');
+                st.textContent = '儲存中...';
+                setTimeout(() => { st.textContent = '✓ 已自動儲存'; }, 350);
+            });
+
+            // ==================== 三語溝通字卡 ====================
+            const phrasesData = [
+                { lang: 'EN', flag: '🇬🇧 英文 · 英國海關', zh: '我是來觀光旅遊的，預計停留到12月1日，之後搭歐洲之星去巴黎。', foreign: "I'm here for sightseeing until Dec 1st, then taking Eurostar to Paris.", pronounce: '英國入境通關專用' },
+                { lang: 'EN', flag: '🇬🇧 英文 · 問路交通', zh: '請問前往希斯洛機場第四航廈的地鐵月台在哪裡？', foreign: 'Excuse me, which platform goes to Heathrow Terminal 4?', pronounce: '倫敦地鐵站詢問' },
+                { lang: 'FR', flag: '🇫🇷 法文 · 禮貌打招呼', zh: '您好！請問可以給我一份英文菜單嗎？謝謝。', foreign: 'Bonjour ! Pourrais-je avoir le menu en anglais, s’il vous plaît ? Merci.', pronounce: '發音：蹦啾！普黑日阿瓦 勒 默紐 昂 昂格雷，希爾夫普雷？梅西。' },
+                { lang: 'FR', flag: '🇫🇷 法文 · 買車票', zh: '您好，我想要購買一張 Navigo 週票（Zone 1-5）。', foreign: 'Bonjour, je voudrais acheter un forfait Navigo Semaine, zones 1 à 5.', pronounce: '法國車站窗口購票出示' },
+                { lang: 'FR', flag: '🇫🇷 法文 · 購物退稅', zh: '請問這筆消費可以辦理退稅（Détaxe）嗎？這是我的護照。', foreign: 'Puis-je avoir la détaxe, s’il vous plaît ? Voici mon passeport.', pronounce: '發音：皮日 阿瓦 啦 德塔克斯，希爾夫普雷？' },
+                { lang: 'CZ', flag: '🇨🇿 捷克文 · 打招呼與謝謝', zh: '您好！謝謝您！', foreign: 'Dobrý den! Děkuji!', pronounce: '發音：多布里 登！傑庫伊！' },
+                { lang: 'CZ', flag: '🇨🇿 捷克文 · 餐廳結帳', zh: '請問可以刷卡嗎？我要結帳，謝謝。', foreign: 'Mohu platit kartou? Účet, prosím.', pronounce: '發音：莫胡 普拉提特 卡爾托？烏切特，普羅西姆。' },
+                { lang: 'CZ', flag: '🇨🇿 捷克文 · 問路', zh: '請問地鐵 Anděl 站在哪個方向？', foreign: 'Prosím vás, kudy se jde na stanici metra Anděl?', pronounce: '布拉格街頭問路出示' }
+            ];
+
+            function renderPhrases(langFilter = 'all') {
+                const grid = document.getElementById('phrase-grid');
+                grid.innerHTML = '';
+                const list = langFilter === 'all' ? phrasesData : phrasesData.filter(p => p.lang === langFilter);
+                list.forEach((p, idx) => {
+                    grid.insertAdjacentHTML('beforeend', `
+                        <div data-phrase-idx="${idx}" data-phrase-filter="${langFilter}"
+                             class="phrase-card editorial-card editorial-card-hover p-4 cursor-pointer flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">${p.flag}</span>
+                                    <span class="text-[11px] font-medium text-slate-400">點擊放大 ↗</span>
+                                </div>
+                                <p class="text-xs font-medium text-slate-500 mb-1.5">${p.zh}</p>
+                                <p class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${p.foreign}</p>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-3 pt-2 border-t border-slate-100">${p.pronounce}</p>
+                        </div>
+                    `);
+                });
+
+                document.querySelectorAll('.phrase-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        const item = list[Number(card.dataset.phraseIdx)];
+                        if (!item) return;
+                        document.getElementById('pm-badge').textContent = item.flag;
+                        document.getElementById('pm-zh').textContent = item.zh;
+                        document.getElementById('pm-foreign').textContent = item.foreign;
+                        document.getElementById('pm-pronounce').textContent = item.pronounce;
+                        document.getElementById('phrase-modal').classList.remove('hidden');
+                    });
+                });
+            }
+
+            document.getElementById('close-phrase-modal').addEventListener('click', () => {
+                document.getElementById('phrase-modal').classList.add('hidden');
+            });
+            document.getElementById('phrase-modal').addEventListener('click', () => {
+                document.getElementById('phrase-modal').classList.add('hidden');
+            });
+            document.getElementById('phrase-modal-box').addEventListener('click', e => e.stopPropagation());
+
+            // ==================== 通用導覽與複製事件 ====================
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = btn.dataset.tab;
+                    document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+                    document.getElementById(`tab-${target}`).classList.remove('hidden');
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+                    btn.classList.add('tab-active');
+                });
+            });
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('bg-slate-900', 'text-white');
+                        b.classList.add('bg-slate-100', 'text-slate-700');
+                    });
+                    btn.classList.remove('bg-slate-100', 'text-slate-700');
+                    btn.classList.add('bg-slate-900', 'text-white');
+                    renderItinerary(btn.dataset.country);
+                });
+            });
+
+            document.querySelectorAll('.food-filter').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.food-filter').forEach(b => {
+                        b.classList.remove('bg-slate-900', 'text-white');
+                        b.classList.add('bg-slate-100', 'text-slate-700');
+                    });
+                    btn.classList.remove('bg-slate-100', 'text-slate-700');
+                    btn.classList.add('bg-slate-900', 'text-white');
+                    renderFood(btn.dataset.foodCountry);
+                });
+            });
+
+            document.querySelectorAll('.phrase-filter').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.phrase-filter').forEach(b => {
+                        b.classList.remove('bg-slate-900', 'text-white');
+                        b.classList.add('bg-slate-100', 'text-slate-700');
+                    });
+                    btn.classList.remove('bg-slate-100', 'text-slate-700');
+                    btn.classList.add('bg-slate-900', 'text-white');
+                    renderPhrases(btn.dataset.phraseLang);
+                });
+            });
+
+            document.querySelectorAll('.copy-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const temp = document.createElement('input');
+                    temp.value = btn.dataset.copy;
+                    document.body.appendChild(temp);
+                    temp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(temp);
+                    showToast(`已複製 ${btn.dataset.label}`);
+                });
+            });
+
+            function showToast(msg) {
+                const toast = document.getElementById('toast');
+                document.getElementById('toast-msg').textContent = msg;
+                toast.classList.remove('opacity-0');
+                setTimeout(() => toast.classList.add('opacity-0'), 2200);
+            }
+
+            function initApp() {
+                try {
+                    renderItinerary('all');
+                    renderFood('all');
+                    renderExpenses();
+                    renderChecklist();
+                    renderPhrases('all');
+                } catch (err) {
+                    console.error('Init error:', err);
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initApp);
+            } else {
+                initApp();
+            }
+        })();
+    </script>
+</body>
+</html>
